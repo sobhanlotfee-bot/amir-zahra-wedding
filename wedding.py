@@ -149,6 +149,8 @@ PAGE = r"""
 
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap"
+          rel="stylesheet">
 
     <style>
     /* =====================================================
@@ -2344,6 +2346,97 @@ PAGE = r"""
         .wax-initials { font-size: 45px; }
     }
 
+    
+    /* Countdown typography and generous layout */
+    .countdown-heading {
+        font-size: clamp(30px, 6vw, 46px) !important;
+        line-height: 1.9 !important;
+        margin-bottom: 12px !important;
+        color: #0B4544 !important;
+        text-shadow: 0 3px 16px rgba(201,157,80,.18);
+    }
+    .countdown-intro {
+        max-width: 720px !important;
+        margin: 0 auto 30px !important;
+        font-size: clamp(15px, 2.4vw, 19px) !important;
+        line-height: 2.3 !important;
+    }
+    .section:has(.countdown-card) {
+        padding: clamp(38px, 7vw, 72px) clamp(18px, 5vw, 56px) !important;
+    }
+    .countdown-card {
+        width: min(100%, 850px) !important;
+        margin: 32px auto 0 !important;
+        padding: clamp(18px, 4vw, 36px) !important;
+        border-radius: 30px !important;
+    }
+    .fog-wrap {
+        min-height: 0 !important;
+        padding: clamp(14px, 3vw, 24px) !important;
+        border-radius: 25px !important;
+        overflow: hidden !important;
+    }
+    .fog-wrap .countdown-grid {
+        min-height: 190px;
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        align-items: stretch;
+        gap: clamp(9px, 2vw, 18px) !important;
+        padding-bottom: 18px;
+    }
+    .fog-wrap .count-unit {
+        min-width: 0;
+        min-height: 160px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 18px 8px !important;
+        border-radius: 22px !important;
+        background: linear-gradient(150deg, #FFFEFA, #F0E3CC) !important;
+        border: 1px solid rgba(184,139,66,.58) !important;
+        box-shadow: inset 0 2px 0 rgba(255,255,255,.95),
+                    0 10px 24px rgba(8,45,48,.08) !important;
+    }
+    .fog-wrap .count-number {
+        font-family: "Amiri", "Noto Naskh Arabic", serif !important;
+        font-size: clamp(44px, 7vw, 66px) !important;
+        font-weight: 700 !important;
+        line-height: 1.35 !important;
+        letter-spacing: 1px;
+        color: #0B4544 !important;
+        font-variant-numeric: lining-nums;
+        text-shadow: 0 2px 0 rgba(201,157,80,.16);
+    }
+    .fog-wrap .count-label {
+        margin-top: 9px !important;
+        font-family: "Vazirmatn", Tahoma, sans-serif !important;
+        font-size: clamp(13px, 2vw, 16px) !important;
+        font-weight: 600 !important;
+        color: #8A6A3F !important;
+    }
+    #fog-canvas { border-radius: 18px !important; }
+    .fog-instruction {
+        bottom: 7px !important;
+        font-size: 11px !important;
+        letter-spacing: .1px;
+    }
+    @media (max-width: 600px) {
+        .countdown-heading { font-size: 31px !important; }
+        .countdown-intro { margin-bottom: 23px !important; }
+        .countdown-card { padding: 13px !important; }
+        .fog-wrap { padding: 12px !important; }
+        .fog-wrap .countdown-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            min-height: 300px;
+            gap: 11px !important;
+            padding-bottom: 22px;
+        }
+        .fog-wrap .count-unit { min-height: 132px; padding: 12px 5px !important; }
+        .fog-wrap .count-number { font-size: clamp(48px, 13vw, 64px) !important; }
+        .fog-wrap .count-label { font-size: 14px !important; }
+    }
+
     </style>
 </head>
 
@@ -2444,12 +2537,12 @@ PAGE = r"""
 
                 <!-- شمارش معکوس -->
                 <section class="section gold-frame reveal">
-                    <h2 class="section-title nastaliq">
-                        تا دیدارمان
+                    <h2 class="section-title nastaliq countdown-heading">
+                        شمارشِ لحظه‌ها تا شبِ پیوندِ ما
                     </h2>
 
-                    <p class="section-subtitle">
-                        لحظه‌ها را می‌شماریم تا به جشن کنار هم بودن برسیم
+                    <p class="section-subtitle countdown-intro">
+                        هر ثانیه، ما را به جشنِ قشنگِ کنار هم بودن نزدیک‌تر می‌کند
                     </p>
 
                     <div class="countdown-card">
