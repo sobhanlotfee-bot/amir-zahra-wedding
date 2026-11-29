@@ -2790,6 +2790,166 @@ PAGE = r"""
         .gallery-item { margin: 4px 3px 9px !important; }
     }
 
+
+    /* Use the exact user-uploaded envelope artwork as the intro. */
+    #envelope-screen {
+        background: #F4EBDD !important;
+    }
+    #envelope-screen::before,
+    #envelope-screen::after { z-index: 20; pointer-events:none; }
+    .envelope {
+        position:absolute !important;
+        inset:0 !important;
+        width:100% !important;
+        height:100% !important;
+        display:block !important;
+        perspective:1600px !important;
+        transform-style:preserve-3d;
+        overflow:hidden;
+    }
+    .envelope-glow, .envelope-inner-border, .envelope-paper,
+    .envelope-bottom, .envelope-left, .envelope-right, .envelope-flap,
+    .envelope-center { display:none !important; }
+    .envelope-photo-base {
+        position:absolute;
+        inset:0;
+        z-index:1;
+        background-color:#F4EBDD;
+        background-image:url("/static/envelope.jpg");
+        background-repeat:no-repeat;
+        background-position:center center;
+        background-size:contain;
+        transition:opacity .55s ease 1.15s;
+    }
+    .envelope-flap-piece {
+        position:absolute;
+        inset:0;
+        z-index:3;
+        background-image:url("/static/envelope.jpg");
+        background-repeat:no-repeat;
+        background-position:center center;
+        background-size:100% 100%;
+        backface-visibility:hidden;
+        transform-style:preserve-3d;
+        transition:transform 1.45s cubic-bezier(.18,.72,.16,1);
+        will-change:transform;
+        pointer-events:none;
+    }
+    .flap-top {
+        clip-path:polygon(0 0,100% 0,50% 50%);
+        transform-origin:50% 0%;
+        transition-delay:.08s;
+    }
+    .flap-bottom {
+        clip-path:polygon(0 100%,100% 100%,50% 50%);
+        transform-origin:50% 100%;
+        transition-delay:.28s;
+    }
+    .flap-left {
+        clip-path:polygon(0 0,50% 50%,0 100%);
+        transform-origin:0% 50%;
+        transition-delay:.18s;
+    }
+    .flap-right {
+        clip-path:polygon(100% 0,100% 100%,50% 50%);
+        transform-origin:100% 50%;
+        transition-delay:.38s;
+    }
+    .envelope-seal-photo {
+        position:absolute;
+        z-index:5;
+        left:50%;
+        top:50%;
+        width:min(43vw, 190px);
+        aspect-ratio:1;
+        transform:translate(-50%,-50%);
+        border-radius:50%;
+        background-image:url("/static/envelope.jpg");
+        background-repeat:no-repeat;
+        background-position:center center;
+        background-size:100vw 100dvh;
+        clip-path:circle(48% at 50% 50%);
+        pointer-events:none;
+        transition:opacity .35s ease, transform .55s ease;
+    }
+    .wax-seal {
+        position:absolute !important;
+        z-index:8 !important;
+        left:50% !important;
+        top:50% !important;
+        width:min(43vw, 190px) !important;
+        height:auto !important;
+        aspect-ratio:1 !important;
+        padding:0 !important;
+        transform:translate(-50%,-50%) !important;
+        border:0 !important;
+        border-radius:50% !important;
+        background:transparent !important;
+        box-shadow:none !important;
+        cursor:pointer;
+        animation:none !important;
+        clip-path:none !important;
+    }
+    .wax-seal::before, .wax-seal::after { display:none !important; }
+    .wax-seal .wax-shard {
+        width:48%;
+        height:48%;
+        background-image:url("/static/envelope.jpg");
+        background-size:100vw 100dvh;
+        background-repeat:no-repeat;
+        opacity:0;
+        border:1px solid rgba(185,154,104,.3);
+        box-shadow:0 10px 20px rgba(90,70,45,.22);
+    }
+    .wax-seal .shard-one { top:0;left:0; }
+    .wax-seal .shard-two { top:0;right:0; }
+    .wax-seal .shard-three { bottom:0;left:0; }
+    .wax-seal .shard-four { bottom:0;right:0; }
+    .wax-seal.seal-breaking { animation:sealTap .62s ease-in-out both !important; }
+    .wax-seal.seal-broken .wax-shard { opacity:1; }
+    .wax-seal.seal-broken .shard-one { animation:sealPiece1 .9s ease-out forwards; }
+    .wax-seal.seal-broken .shard-two { animation:sealPiece2 .9s ease-out forwards; }
+    .wax-seal.seal-broken .shard-three { animation:sealPiece3 .9s ease-out forwards; }
+    .wax-seal.seal-broken .shard-four { animation:sealPiece4 .9s ease-out forwards; }
+    .photo-open-hint {
+        position:absolute;
+        z-index:9;
+        top:calc(50% + min(25vw, 112px));
+        left:0;right:0;
+        margin:0;
+        color:#786247 !important;
+        font-size:clamp(11px,3vw,14px);
+        text-align:center;
+        text-shadow:0 1px 5px #fff;
+        animation:hintPulse 2s infinite;
+    }
+    #envelope-screen.opening .flap-top { transform:rotateX(-165deg) translateY(-7%); }
+    #envelope-screen.opening .flap-bottom { transform:rotateX(165deg) translateY(7%); }
+    #envelope-screen.opening .flap-left { transform:rotateY(165deg) translateX(-7%); }
+    #envelope-screen.opening .flap-right { transform:rotateY(-165deg) translateX(7%); }
+    #envelope-screen.opening .envelope-photo-base { opacity:0; }
+    #envelope-screen.opening .envelope-seal-photo { opacity:0; transform:translate(-50%,-50%) scale(.55); }
+    #envelope-screen.opening .photo-open-hint { opacity:0; transition:opacity .25s ease; }
+    #envelope-screen.opening { animation:envelopeDisappear .9s 1.55s forwards !important; }
+    @keyframes sealTap {
+        0%,100% { transform:translate(-50%,-50%) scale(1) rotate(0); }
+        20% { transform:translate(-50%,-50%) scale(.92) rotate(-5deg); }
+        45% { transform:translate(-50%,-50%) scale(1.08) rotate(4deg); }
+        70% { transform:translate(-50%,-50%) scale(.96) rotate(-2deg); }
+    }
+    @keyframes sealPiece1 { to { transform:translate(-34px,-45px) rotate(-38deg) scale(.65);opacity:0; } }
+    @keyframes sealPiece2 { to { transform:translate(38px,-40px) rotate(42deg) scale(.65);opacity:0; } }
+    @keyframes sealPiece3 { to { transform:translate(-40px,38px) rotate(34deg) scale(.65);opacity:0; } }
+    @keyframes sealPiece4 { to { transform:translate(42px,42px) rotate(-45deg) scale(.65);opacity:0; } }
+    @media(max-width:600px) {
+        .envelope-photo-base, .envelope-flap-piece {
+            background-size:100% 100%;
+        }
+        .envelope-seal-photo, .wax-seal {
+            width:min(43vw, 175px) !important;
+        }
+    }
+
     </style>
 </head>
 
@@ -2803,33 +2963,24 @@ PAGE = r"""
         <div class="envelope-glow"></div>
 
         <div class="envelope">
-            <div class="envelope-paper"></div>
-            <div class="envelope-inner-border"></div>
-            <div class="envelope-bottom"></div>
-            <div class="envelope-left"></div>
-            <div class="envelope-right"></div>
-            <div class="envelope-flap"></div>
-
-            <div class="envelope-center">
-                <div class="envelope-label nastaliq">
-                    دعوت‌نامه‌ای از جنس عشق
-                </div>
-
-                <button
-                    class="wax-seal"
-                    id="open-envelope"
-                    type="button"
-                    aria-label="باز کردن دعوت‌نامه">
-                    <span class="wax-initials" aria-hidden="true">A&nbsp;·&nbsp;Z</span>
-                    <span class="wax-shard shard-one" aria-hidden="true"></span>
-                    <span class="wax-shard shard-two" aria-hidden="true"></span>
-                    <span class="wax-shard shard-three" aria-hidden="true"></span>
-                    <span class="wax-shard shard-four" aria-hidden="true"></span>
-                </button>
-
-                <div class="open-hint">
-                    برای گشودن دعوت‌نامه لمس کنید
-                </div>
+            <div class="envelope-photo-base" aria-hidden="true"></div>
+            <div class="envelope-flap-piece flap-top" aria-hidden="true"></div>
+            <div class="envelope-flap-piece flap-bottom" aria-hidden="true"></div>
+            <div class="envelope-flap-piece flap-left" aria-hidden="true"></div>
+            <div class="envelope-flap-piece flap-right" aria-hidden="true"></div>
+            <div class="envelope-seal-photo" aria-hidden="true"></div>
+            <button
+                class="wax-seal"
+                id="open-envelope"
+                type="button"
+                aria-label="شکستن مهر و باز کردن دعوت‌نامه">
+                <span class="wax-shard shard-one" aria-hidden="true"></span>
+                <span class="wax-shard shard-two" aria-hidden="true"></span>
+                <span class="wax-shard shard-three" aria-hidden="true"></span>
+                <span class="wax-shard shard-four" aria-hidden="true"></span>
+            </button>
+            <div class="open-hint photo-open-hint">
+                برای شکستن مهر و گشودن نامه لمس کنید
             </div>
         </div>
     </div>
