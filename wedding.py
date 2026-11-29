@@ -138,7 +138,7 @@ PAGE = r"""
     <meta name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <meta name="theme-color" content="#501426">
+    <meta name="theme-color" content="#F8F1E5">
     <meta name="description"
           content="دعوت‌نامه عروسی امیر و زهرا">
 
@@ -1781,6 +1781,248 @@ PAGE = r"""
             opacity: .35;
         }
         .gallery-grid { grid-template-columns: 1fr !important; }
+    }
+
+    
+    /* =====================================================
+       LIGHT CREAM EDITION — complete palette replacement
+    ===================================================== */
+    :root {
+        --wine: #786247;
+        --wine-deep: #594632;
+        --ruby: #A88758;
+        --gold: #B99A68;
+        --gold-light: #D9C39B;
+        --champagne: #E8DCC8;
+        --pearl: #FFFDF8;
+        --paper: #F8F1E5;
+        --ink: #594A3B;
+        --muted: #8A7967;
+        --shadow: rgba(91, 71, 48, .12);
+    }
+
+    html, body {
+        background: #F8F1E5 !important;
+        color: var(--ink) !important;
+    }
+    body::after { background: none !important; }
+    body::before { opacity: .07 !important; }
+
+    #envelope-screen {
+        background:
+            radial-gradient(ellipse at 50% 35%, rgba(255,255,255,.98), transparent 58%),
+            linear-gradient(145deg, #FFFDF8 0%, #F4EBDD 55%, #E8DCC8 100%) !important;
+    }
+    #envelope-screen::before {
+        border-color: rgba(185,154,104,.82) !important;
+        box-shadow: inset 0 0 0 5px rgba(185,154,104,.10),
+                    inset 0 0 0 9px rgba(255,255,255,.45),
+                    0 0 28px rgba(91,71,48,.08) !important;
+    }
+    #envelope-screen::after {
+        border-color: rgba(185,154,104,.42) !important;
+    }
+    .envelope-paper {
+        background:
+            radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.45), transparent 68%),
+            repeating-linear-gradient(135deg, rgba(170,143,104,.035) 0 2px, transparent 2px 8px),
+            linear-gradient(145deg, #FFFDF8 0%, #F8F1E5 52%, #EADCC7 100%) !important;
+    }
+    .envelope-inner-border {
+        border-color: rgba(185,154,104,.75) !important;
+        box-shadow: inset 0 0 0 7px rgba(185,154,104,.08),
+                    0 0 35px rgba(91,71,48,.08) !important;
+    }
+    .envelope-inner-border::before,
+    .envelope-inner-border::after {
+        color: #B99A68 !important;
+        text-shadow: 0 0 12px rgba(185,154,104,.22) !important;
+    }
+    .envelope-flap {
+        background: linear-gradient(160deg, #FFFDF8, #EDE0CD) !important;
+        border-bottom-color: rgba(185,154,104,.55) !important;
+    }
+    .envelope-bottom {
+        background: linear-gradient(20deg, #E6D7C1, #F8F1E5) !important;
+        opacity: .9 !important;
+    }
+    .envelope-label {
+        color: #786247 !important;
+        text-shadow: 0 1px 5px rgba(255,255,255,.75) !important;
+    }
+    .open-hint { color: #786247 !important; }
+    .wax-seal {
+        border-color: #C5A979 !important;
+        background:
+            radial-gradient(circle at 34% 25%, #FFF9E9, transparent 36%),
+            radial-gradient(circle at 65% 72%, #C8AD7E, transparent 62%),
+            radial-gradient(circle at center, #E9D8B8, #B99A68 82%) !important;
+        box-shadow: 0 12px 30px rgba(91,71,48,.20),
+                    inset 0 5px 10px rgba(255,255,255,.55),
+                    inset 0 -8px 14px rgba(91,71,48,.13),
+                    0 0 0 2px rgba(185,154,104,.85),
+                    0 0 0 7px rgba(185,154,104,.14) !important;
+    }
+    .wax-seal::before { border-color: rgba(255,253,248,.72) !important; }
+
+    .main-paper {
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.98), transparent 60%),
+            radial-gradient(ellipse at 0% 45%, rgba(217,195,155,.16), transparent 36%),
+            radial-gradient(ellipse at 100% 72%, rgba(232,220,200,.22), transparent 35%),
+            url("/static/textures/pearl-paper.jpg"),
+            #F8F1E5 !important;
+    }
+    .main-paper::before {
+        border-color: rgba(185,154,104,.58) !important;
+        box-shadow: inset 0 0 0 5px rgba(185,154,104,.08),
+                    inset 0 0 0 9px rgba(185,154,104,.045),
+                    0 0 30px rgba(91,71,48,.05) !important;
+    }
+    .main-paper::after { color: rgba(185,154,104,.13) !important; }
+
+    .section,
+    .section:nth-of-type(odd),
+    .section:nth-of-type(even) {
+        color: var(--ink) !important;
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.98), transparent 72%),
+            linear-gradient(145deg, rgba(255,253,248,.98), rgba(244,235,221,.96)) !important;
+        border-color: rgba(185,154,104,.72) !important;
+        box-shadow: 0 18px 48px rgba(91,71,48,.10),
+                    inset 0 0 0 1px rgba(255,255,255,.75),
+                    inset 0 0 42px rgba(185,154,104,.055) !important;
+    }
+    .section::before,
+    .section:nth-of-type(odd)::before {
+        border-color: rgba(185,154,104,.28) !important;
+        background:
+            radial-gradient(circle at 0 0, rgba(217,195,155,.12), transparent 24%),
+            radial-gradient(circle at 100% 100%, rgba(217,195,155,.10), transparent 25%) !important;
+    }
+    .section::after { color: rgba(185,154,104,.16) !important; }
+    .section .section-title,
+    .section .hero-names { color: #786247 !important; }
+    .section .section-subtitle,
+    .section .hero-description { color: #8A7967 !important; }
+    .section .hero-kicker,
+    .section .hero-flower,
+    .hero-and { color: #B99A68 !important; }
+
+    .section.hero {
+        color: var(--ink) !important;
+        background:
+            radial-gradient(ellipse at 50% 28%, rgba(255,255,255,.98), transparent 58%),
+            linear-gradient(145deg, #FFFDF8, #F3E9D9) !important;
+        border-color: rgba(185,154,104,.78) !important;
+    }
+    .section.hero .section-title,
+    .section.hero .hero-names { color: #786247 !important; }
+    .section.hero .hero-description { color: #81705E !important; }
+    .section.hero .hero-kicker,
+    .section.hero .hero-flower { color: #B99A68 !important; }
+    .hero::after { color: rgba(185,154,104,.24) !important; }
+
+    .date-card,
+    .countdown-card,
+    .rsvp-form {
+        background: linear-gradient(145deg, #FFFDF8, #F0E5D3) !important;
+        border-color: rgba(185,154,104,.72) !important;
+        box-shadow: 0 14px 34px rgba(91,71,48,.09),
+                    inset 0 1px 0 rgba(255,255,255,.9) !important;
+    }
+    .date-card .weekday,
+    .date-card .date-number,
+    .count-number { color: #786247 !important; }
+    .date-card .month,
+    .hero-kicker { color: #B99A68 !important; }
+    .count-unit {
+        background: linear-gradient(145deg, #FFFEFA, #F4EBDD) !important;
+        border-color: rgba(185,154,104,.42) !important;
+        box-shadow: inset 0 1px 0 #fff, 0 6px 16px rgba(91,71,48,.055) !important;
+    }
+    .fog-wrap {
+        background: linear-gradient(145deg, #F8F1E5, #E8DCC8) !important;
+        border-color: rgba(185,154,104,.48) !important;
+    }
+    .fog-instruction { color: rgba(89,74,59,.78) !important; }
+
+    .gallery-item,
+    .video-frame {
+        background: linear-gradient(145deg, #FFFDF8, #E8DCC8) !important;
+        border-color: #B99A68 !important;
+        box-shadow: 0 16px 36px rgba(91,71,48,.12),
+                    inset 0 0 0 2px rgba(255,255,255,.8) !important;
+    }
+    .gallery-caption { color: #786247 !important; }
+    .gallery-item img { background: #F0E5D3 !important; }
+    .video-frame video { background: #E8DCC8 !important; }
+
+    .address-card {
+        background: linear-gradient(145deg, #FFFDF8, #F0E5D3) !important;
+        border-color: rgba(185,154,104,.65) !important;
+        box-shadow: 0 12px 28px rgba(91,71,48,.08) !important;
+    }
+    .address-icon { color: #B99A68 !important; }
+    .address-text { color: #786247 !important; }
+
+    .gold-button,
+    .rsvp-submit {
+        color: #594632 !important;
+        border-color: #B99A68 !important;
+        background: linear-gradient(135deg, #E8D7B8, #C6A875 58%, #E9DCC5) !important;
+        box-shadow: 0 8px 20px rgba(91,71,48,.13),
+                    inset 0 1px 0 rgba(255,255,255,.65) !important;
+    }
+    .gold-button:hover,
+    .rsvp-submit:hover {
+        filter: brightness(1.04) !important;
+        box-shadow: 0 12px 25px rgba(91,71,48,.17) !important;
+    }
+    .form-group label { color: #786247 !important; }
+    .form-control {
+        color: #594A3B !important;
+        background: rgba(255,253,248,.92) !important;
+        border-color: rgba(185,154,104,.55) !important;
+    }
+    .form-control:focus {
+        border-color: #B99A68 !important;
+        box-shadow: 0 0 0 3px rgba(185,154,104,.14) !important;
+    }
+    .flash-message {
+        color: #786247 !important;
+        background: #F4EBDD !important;
+        border-color: #B99A68 !important;
+    }
+
+    .footer {
+        color: #786247 !important;
+        background: linear-gradient(145deg, #FFFDF8, #EFE3D0) !important;
+        border-color: rgba(185,154,104,.72) !important;
+        box-shadow: 0 18px 42px rgba(91,71,48,.09),
+                    inset 0 0 0 6px rgba(185,154,104,.07) !important;
+    }
+    .footer .nastaliq { color: #786247 !important; }
+    .footer-heart { color: #B99A68 !important; }
+    .small-flower { color: #B99A68 !important; }
+
+    #lightbox {
+        background: rgba(61,48,35,.90) !important;
+    }
+    #lightbox-image {
+        border-color: #C6A875 !important;
+        box-shadow: 0 25px 70px rgba(50,38,25,.35),
+                    inset 0 0 0 2px #FFFDF8 !important;
+    }
+    .lightbox-close {
+        color: #594632 !important;
+        background: #F8F1E5 !important;
+        border-color: #B99A68 !important;
+    }
+    .sparkle {
+        background: #D9C39B !important;
+        box-shadow: 0 0 8px 2px rgba(185,154,104,.38),
+                    0 0 16px rgba(185,154,104,.22) !important;
     }
 
     </style>
