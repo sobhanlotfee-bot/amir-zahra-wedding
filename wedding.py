@@ -2950,6 +2950,256 @@ PAGE = r"""
         }
     }
 
+
+    /* Final polish: crop the uploaded portrait artwork and animate its real folds. */
+    #envelope-screen { overflow:hidden !important; background:#F4EBDD !important; }
+    .envelope-photo-base, .envelope-flap-piece {
+        background-size:100% 125% !important;
+        background-position:center center !important;
+    }
+    .envelope-photo-base {
+        inset:0 !important;
+        background-color:#F4EBDD !important;
+    }
+    .envelope-flap-piece {
+        inset:0 !important;
+        transform-style:preserve-3d !important;
+        backface-visibility:hidden !important;
+        filter:drop-shadow(0 10px 12px rgba(89,68,42,.16));
+        transition:transform 1.8s cubic-bezier(.18,.78,.18,1) !important;
+    }
+    .flap-top { clip-path:polygon(3% 4%,97% 4%,50% 50%) !important; transform-origin:50% 4% !important; }
+    .flap-bottom { clip-path:polygon(3% 96%,97% 96%,50% 50%) !important; transform-origin:50% 96% !important; }
+    .flap-left { clip-path:polygon(3% 4%,50% 50%,3% 96%) !important; transform-origin:3% 50% !important; }
+    .flap-right { clip-path:polygon(97% 4%,97% 96%,50% 50%) !important; transform-origin:97% 50% !important; }
+    .envelope-seal-photo {
+        width:min(43vw,190px) !important;
+        background-size:100vw 125dvh !important;
+        background-position:center center !important;
+        border-radius:50% !important;
+        filter:drop-shadow(0 8px 12px rgba(89,68,42,.2));
+        transition:opacity .42s ease, transform .65s cubic-bezier(.2,.8,.2,1) !important;
+    }
+    .wax-seal { background:transparent !important; box-shadow:none !important; }
+    .wax-seal .wax-shard { display:none !important; }
+    .envelope-seal-photo::after {
+        content:"";
+        position:absolute;
+        inset:8%;
+        border-radius:50%;
+        opacity:0;
+        background:
+          linear-gradient(72deg,transparent 48.8%,rgba(113,88,54,.78) 49.5%,rgba(255,255,255,.9) 50.2%,transparent 51%) ,
+          linear-gradient(143deg,transparent 48.8%,rgba(113,88,54,.7) 49.5%,rgba(255,255,255,.9) 50.2%,transparent 51%);
+        transition:opacity .18s ease;
+    }
+    .wax-seal.seal-breaking { animation:sealTap .65s ease-in-out both !important; }
+    .wax-seal.seal-breaking + .photo-open-hint { opacity:0; }
+    #envelope-screen:has(.wax-seal.seal-breaking) .envelope-seal-photo::after { opacity:1; }
+    #envelope-screen.opening .envelope-seal-photo {
+        opacity:0 !important;
+        transform:translate(-50%,-50%) scale(.35) rotate(18deg) !important;
+    }
+    #envelope-screen.opening .flap-top { transform:rotateX(-172deg) translateY(-9%) !important; }
+    #envelope-screen.opening .flap-bottom { transform:rotateX(172deg) translateY(9%) !important; }
+    #envelope-screen.opening .flap-left { transform:rotateY(172deg) translateX(-9%) !important; }
+    #envelope-screen.opening .flap-right { transform:rotateY(-172deg) translateX(9%) !important; }
+    @media(max-width:600px) {
+        .envelope-photo-base, .envelope-flap-piece { background-size:100% 125% !important; }
+        .envelope-seal-photo { background-size:100vw 125dvh !important; }
+    }
+
+    /* A bespoke ornamental countdown: pearl paper, champagne metal, dramatic numerals. */
+    .countdown-scene {
+        position:relative !important;
+        overflow:hidden !important;
+        padding:clamp(38px,7vw,76px) clamp(17px,5vw,58px) !important;
+        background:
+          radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.98),transparent 58%),
+          linear-gradient(145deg,#FFFDF8 0%,#F2E6D3 52%,#E7D7BD 100%) !important;
+        border:1px solid rgba(183,149,96,.68) !important;
+        box-shadow:0 24px 60px rgba(92,70,42,.12),inset 0 0 0 7px rgba(255,255,255,.58),inset 0 0 0 8px rgba(185,154,104,.2) !important;
+    }
+    .countdown-scene::before {
+        content:"";
+        position:absolute;
+        inset:12px;
+        border:1px solid rgba(185,154,104,.38);
+        border-radius:46% 54% 49% 51% / 2% 2% 2% 2%;
+        pointer-events:none;
+    }
+    .countdown-ornament {
+        position:relative;
+        z-index:1;
+        color:#B99A68;
+        font-size:clamp(24px,4vw,36px);
+        letter-spacing:12px;
+        text-align:center;
+        text-shadow:0 2px 8px rgba(185,154,104,.22);
+    }
+    .countdown-eyebrow {
+        margin:12px 0 0;
+        color:#A88B60;
+        font:600 10px/1.5 "Cormorant Garamond",Georgia,serif;
+        letter-spacing:5px;
+        text-align:center;
+    }
+    .countdown-heading {
+        margin:8px auto 0 !important;
+        color:#755B3C !important;
+        font-size:clamp(34px,6.2vw,54px) !important;
+        line-height:1.75 !important;
+        text-shadow:0 2px 0 #fff,0 8px 20px rgba(165,132,82,.16);
+    }
+    .countdown-intro {
+        color:#8B7659 !important;
+        font-size:clamp(14px,2.4vw,18px) !important;
+        line-height:2.1 !important;
+        margin:0 auto 24px !important;
+    }
+    .countdown-card {
+        position:relative;
+        width:min(100%,900px) !important;
+        margin:24px auto 0 !important;
+        padding:clamp(15px,3vw,30px) !important;
+        border:1px solid rgba(177,143,91,.76) !important;
+        border-radius:38px 26px 42px 30px / 30px 42px 27px 39px !important;
+        background:
+          radial-gradient(ellipse at 50% 0%,#fff 0%,transparent 62%),
+          linear-gradient(145deg,#FFFEFA,#EDE0CA) !important;
+        box-shadow:0 18px 48px rgba(91,70,44,.13),inset 0 1px 0 #fff,inset 0 0 0 5px rgba(255,255,255,.45) !important;
+    }
+    .countdown-topline,.countdown-bottomline {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:18px;
+        color:#9C8056;
+        font-size:12px;
+        letter-spacing:1px;
+        padding:3px 0 17px;
+    }
+    .countdown-topline i { font-style:normal;color:#C2A36D;font-size:17px; }
+    .countdown-bottomline { padding:18px 0 2px; color:#8A7454; font-size:13px; }
+    .countdown-bottomline span { color:#B99A68; }
+    .fog-wrap {
+        position:relative !important;
+        min-height:0 !important;
+        padding:clamp(15px,3vw,26px) !important;
+        border:1px solid rgba(183,149,96,.65) !important;
+        border-radius:28px 18px 32px 22px / 22px 32px 20px 30px !important;
+        background:
+          radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.96),transparent 68%),
+          linear-gradient(145deg,#F7EFDF,#E6D6BC) !important;
+        box-shadow:inset 0 2px 0 rgba(255,255,255,.92),inset 0 0 28px rgba(174,142,93,.12) !important;
+        touch-action:none !important;
+    }
+    .fog-wrap .countdown-grid {
+        display:grid !important;
+        grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+        gap:clamp(8px,2vw,17px) !important;
+        min-height:185px !important;
+        padding:0 0 15px !important;
+    }
+    .fog-wrap .count-unit {
+        position:relative;
+        min-width:0;
+        min-height:164px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        padding:18px 7px !important;
+        border:1px solid rgba(183,149,96,.66) !important;
+        border-radius:48% 52% 46% 54% / 18% 18% 16% 16% !important;
+        background:
+          radial-gradient(ellipse at 50% 8%,#fff 0%,transparent 54%),
+          linear-gradient(160deg,#FFFDF8,#E9D9BE) !important;
+        box-shadow:0 12px 25px rgba(98,73,43,.10),inset 0 2px 0 #fff,inset 0 -12px 22px rgba(182,148,94,.08) !important;
+    }
+    .fog-wrap .count-unit::before {
+        content:"✧";
+        position:absolute;
+        top:8px;
+        color:#B99A68;
+        font-size:15px;
+        opacity:.85;
+    }
+    .fog-wrap .count-number {
+        color:#705638 !important;
+        font-family:"Cormorant Garamond",Georgia,serif !important;
+        font-size:clamp(48px,8vw,78px) !important;
+        font-weight:600 !important;
+        line-height:1 !important;
+        letter-spacing:1px;
+        font-variant-numeric:lining-nums tabular-nums;
+        text-shadow:0 2px 0 #fff,0 8px 20px rgba(166,131,78,.2);
+    }
+    .fog-wrap .count-label {
+        margin-top:12px !important;
+        color:#9B7C50 !important;
+        font-family:"Vazirmatn",Tahoma,sans-serif !important;
+        font-size:13px !important;
+        font-weight:600 !important;
+    }
+    .fog-instruction {
+        color:#7E684A !important;
+        font-size:11px !important;
+        text-shadow:0 1px 5px rgba(255,255,255,.95);
+    }
+    #fog-canvas { border-radius:20px !important; }
+    .gallery-item {
+        position:relative !important;
+        border:0 !important;
+        padding:14px !important;
+        background:transparent !important;
+        box-shadow:none !important;
+        border-radius:0 !important;
+        overflow:visible !important;
+    }
+    .gallery-item::before {
+        content:"";
+        position:absolute;
+        inset:2px;
+        z-index:-1;
+        border:2px solid rgba(183,149,96,.8);
+        border-radius:41% 59% 52% 48% / 9% 12% 8% 10%;
+        transform:rotate(-1.3deg);
+        filter:drop-shadow(0 10px 13px rgba(91,70,44,.15));
+        pointer-events:none;
+    }
+    .gallery-item::after {
+        content:"✧";
+        position:absolute;
+        top:-1px;
+        right:18px;
+        color:#B99A68;
+        font-size:22px;
+        pointer-events:none;
+    }
+    .gallery-item img {
+        width:100%;
+        display:block;
+        border:0 !important;
+        border-radius:38% 62% 48% 52% / 8% 10% 7% 9% !important;
+        object-fit:cover;
+        box-shadow:0 12px 30px rgba(91,70,44,.13);
+    }
+    .gallery-item:nth-child(2n)::before { transform:rotate(1.1deg);border-radius:58% 42% 48% 52% / 10% 8% 11% 9%; }
+    .gallery-item:nth-child(2n) img { border-radius:59% 41% 52% 48% / 9% 11% 8% 10% !important; }
+    .gallery-item:nth-child(3n)::before { transform:rotate(-.7deg);border-radius:46% 54% 61% 39% / 8% 11% 9% 12%; }
+    .gallery-item:nth-child(3n) img { border-radius:45% 55% 60% 40% / 11% 8% 12% 9% !important; }
+    .gallery-caption { color:#806746 !important; }
+    @media(max-width:600px) {
+        .countdown-scene { padding:40px 14px !important; }
+        .countdown-card { padding:12px !important; }
+        .fog-wrap { padding:12px !important; }
+        .fog-wrap .countdown-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
+        .fog-wrap .count-unit { min-height:132px !important; }
+        .fog-wrap .count-number { font-size:clamp(53px,15vw,70px) !important; }
+        .countdown-eyebrow { letter-spacing:3px; }
+    }
+
     </style>
 </head>
 
@@ -3044,46 +3294,31 @@ PAGE = r"""
                 </section>
 
                 <!-- شمارش معکوس -->
-                <section class="section gold-frame reveal">
+                <section class="section gold-frame reveal countdown-scene">
+                    <div class="countdown-ornament" aria-hidden="true">✧ ❦ ✧</div>
+                    <div class="countdown-eyebrow">THE MOMENT WE MEET</div>
                     <h2 class="section-title nastaliq countdown-heading">
-                        تا شبِ روشنِ پیوندِ ما
+                        لحظه‌شماری برای دیدار
                     </h2>
-
                     <p class="section-subtitle countdown-intro">
-                        هر تپشِ زمان، ما را به لحظه‌ی دیدار نزدیک‌تر می‌کند
+                        تا شبی که خاطره‌اش برای همیشه در دل‌مان می‌ماند
                     </p>
 
                     <div class="countdown-card">
+                        <div class="countdown-topline"><span>۲ دی ۱۴۰۵</span><i>✦</i><span>۱۹:۰۰</span></div>
                         <div class="fog-wrap" id="fog-wrap">
                             <div class="countdown-grid" id="countdown">
-                                <div class="count-unit">
-                                    <span class="count-number" id="days">۰۰</span>
-                                    <span class="count-label">روز</span>
-                                </div>
-
-                                <div class="count-unit">
-                                    <span class="count-number" id="hours">۰۰</span>
-                                    <span class="count-label">ساعت</span>
-                                </div>
-
-                                <div class="count-unit">
-                                    <span class="count-number" id="minutes">۰۰</span>
-                                    <span class="count-label">دقیقه</span>
-                                </div>
-
-                                <div class="count-unit">
-                                    <span class="count-number" id="seconds">۰۰</span>
-                                    <span class="count-label">ثانیه</span>
-                                </div>
+                                <div class="count-unit"><span class="count-number" id="days">۰۰</span><span class="count-label">روز</span></div>
+                                <div class="count-unit"><span class="count-number" id="hours">۰۰</span><span class="count-label">ساعت</span></div>
+                                <div class="count-unit"><span class="count-number" id="minutes">۰۰</span><span class="count-label">دقیقه</span></div>
+                                <div class="count-unit"><span class="count-number" id="seconds">۰۰</span><span class="count-label">ثانیه</span></div>
                             </div>
-
                             <canvas id="fog-canvas"></canvas>
-
-                            <div class="fog-instruction">
-                                انگشتت را روی خود ساعت حرکت بده تا زمان آشکار شود
-                            </div>
+                            <div class="fog-instruction">با لمس و حرکت انگشت، مهِ زمان را کنار بزن</div>
                         </div>
+                        <div class="countdown-bottomline"><span>✧</span> هر ثانیه، یک قدم نزدیک‌تر <span>✧</span></div>
                     </div>
+                    <div class="countdown-ornament bottom-ornament" aria-hidden="true">❦</div>
                 </section>
 
                 <!-- گالری -->
