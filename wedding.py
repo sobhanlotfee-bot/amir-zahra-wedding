@@ -2237,6 +2237,113 @@ PAGE = r"""
         .fog-wrap .count-unit { padding: 13px 2px; }
     }
 
+    
+    /* Premium four-direction opening + personalized wax seal */
+    .envelope { perspective: 1800px !important; transform-style: preserve-3d; }
+    .envelope-flap {
+        z-index: 7 !important;
+        transform-origin: 50% 0% !important;
+        backface-visibility: hidden;
+        filter: drop-shadow(0 10px 12px rgba(5,31,33,.22));
+        will-change: transform;
+    }
+    .envelope-bottom {
+        z-index: 5 !important;
+        transform-origin: 50% 100% !important;
+        backface-visibility: hidden;
+        filter: drop-shadow(0 -10px 12px rgba(5,31,33,.20));
+        will-change: transform;
+    }
+    .envelope-left {
+        z-index: 6 !important;
+        transform-origin: 0% 50% !important;
+        backface-visibility: hidden;
+        filter: drop-shadow(10px 0 12px rgba(5,31,33,.20));
+        will-change: transform;
+    }
+    .envelope-right {
+        z-index: 6 !important;
+        transform-origin: 100% 50% !important;
+        backface-visibility: hidden;
+        filter: drop-shadow(-10px 0 12px rgba(5,31,33,.20));
+        will-change: transform;
+    }
+    #envelope-screen.opening .envelope-flap { transform: rotateX(-178deg) !important; }
+    #envelope-screen.opening .envelope-bottom { transform: rotateX(178deg) !important; }
+    #envelope-screen.opening .envelope-left { transform: rotateY(-178deg) !important; }
+    #envelope-screen.opening .envelope-right { transform: rotateY(178deg) !important; }
+
+    .wax-seal {
+        isolation: isolate;
+        overflow: visible !important;
+        position: relative;
+        display: grid !important;
+        place-items: center !important;
+        color: #FFF4D9 !important;
+        border: 0 !important;
+        background:
+            radial-gradient(ellipse at 32% 21%, rgba(255,255,255,.52) 0 5%, transparent 26%),
+            radial-gradient(ellipse at 68% 78%, rgba(4,49,47,.52), transparent 49%),
+            radial-gradient(circle at 42% 34%, #56A99A 0%, #258579 34%, #12645F 68%, #084744 100%) !important;
+        box-shadow:
+            0 20px 34px rgba(3,34,34,.38),
+            inset 0 4px 8px rgba(255,255,255,.38),
+            inset 0 -12px 18px rgba(0,35,34,.36),
+            inset 0 0 0 2px rgba(242,216,157,.9),
+            0 0 0 5px rgba(201,157,80,.23),
+            0 0 0 7px rgba(255,246,218,.72),
+            0 0 35px rgba(201,157,80,.22) !important;
+        clip-path: polygon(50% 0%,58% 3%,66% 1%,72% 7%,81% 7%,85% 15%,94% 20%,93% 29%,100% 37%,96% 46%,100% 54%,94% 62%,95% 71%,87% 77%,84% 86%,75% 88%,68% 96%,59% 94%,50% 100%,41% 95%,32% 98%,25% 91%,16% 89%,12% 80%,4% 74%,7% 64%,0% 56%,4% 47%,1% 38%,7% 30%,6% 21%,15% 16%,19% 8%,29% 8%,36% 2%,44% 4%);
+        transition: transform .35s ease, filter .35s ease;
+    }
+    .wax-seal::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 12%;
+        border: 1px solid rgba(255,239,197,.62) !important;
+        border-radius: 50%;
+        box-shadow: inset 0 0 16px rgba(0,40,38,.22), 0 0 12px rgba(255,255,255,.10);
+        pointer-events: none;
+    }
+    .wax-seal::after {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        top: 13%;
+        left: 20%;
+        width: 35%;
+        height: 15%;
+        border-radius: 50%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.52), transparent);
+        filter: blur(5px);
+        transform: rotate(-32deg);
+        pointer-events: none;
+    }
+    .wax-initials {
+        position: relative;
+        z-index: 4;
+        display: block;
+        direction: rtl;
+        color: #FFF2D0;
+        font-family: "IranNastaliq", "Noto Naskh Arabic", serif;
+        font-size: clamp(43px, 11vw, 61px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 1px;
+        padding: 0 8px 8px;
+        text-shadow:
+            0 2px 1px rgba(0,35,34,.58),
+            0 -1px 1px rgba(255,255,255,.36),
+            0 0 12px rgba(255,239,197,.18);
+        pointer-events: none;
+    }
+    .wax-seal:hover { transform: scale(1.045) rotate(-2deg); filter: brightness(1.08); }
+    .wax-seal:active { transform: scale(.97); }
+    @media (max-width: 380px) {
+        .wax-initials { font-size: 45px; }
+    }
+
     </style>
 </head>
 
@@ -2267,6 +2374,7 @@ PAGE = r"""
                     id="open-envelope"
                     type="button"
                     aria-label="باز کردن دعوت‌نامه">
+                    <span class="wax-initials" aria-hidden="true">ا&nbsp;·&nbsp;ز</span>
                 </button>
 
                 <div class="open-hint">
