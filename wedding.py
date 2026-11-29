@@ -220,6 +220,44 @@ PAGE = r"""
         font-display: swap;
     }
 
+    /* Vazirmatn is the main readable Persian font.
+       Register every weight so browsers do not fall back to Tahoma. */
+    @font-face {
+        font-family: "Vazirmatn";
+        src: url("/static/fonts/Vazirmatn-Light.ttf") format("truetype");
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: "Vazirmatn";
+        src: url("/static/fonts/Vazirmatn-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: "Vazirmatn";
+        src: url("/static/fonts/Vazirmatn-Medium.ttf") format("truetype");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: "Vazirmatn";
+        src: url("/static/fonts/Vazirmatn-SemiBold.ttf") format("truetype");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: "Vazirmatn";
+        src: url("/static/fonts/Vazirmatn-Bold.ttf") format("truetype");
+        font-weight: 700 900;
+        font-style: normal;
+        font-display: swap;
+    }
+
     /* =====================================================
        بافت کاغذ و تزئینات
     ===================================================== */
