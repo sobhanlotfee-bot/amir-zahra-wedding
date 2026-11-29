@@ -151,6 +151,8 @@ PAGE = r"""
           rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap"
           rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap"
+          rel="stylesheet">
 
     <style>
     /* =====================================================
@@ -2437,6 +2439,353 @@ PAGE = r"""
         .fog-wrap .count-label { font-size: 14px !important; }
     }
 
+
+    /* =====================================================
+       IVORY & CHAMPAGNE — final visual direction
+       Inspired by the user's ivory envelope reference.
+    ===================================================== */
+    :root {
+        --wine: #786247 !important;
+        --wine-deep: #594632 !important;
+        --ruby: #A88758 !important;
+        --gold: #B99A68 !important;
+        --gold-light: #D9C39B !important;
+        --champagne: #E8DCC8 !important;
+        --pearl: #FFFDF8 !important;
+        --paper: #F8F1E5 !important;
+        --ink: #594A3B !important;
+        --muted: #8A7967 !important;
+        --shadow: rgba(91,71,48,.12) !important;
+    }
+
+    html, body {
+        background: #F8F1E5 !important;
+        color: #594A3B !important;
+    }
+    body::after {
+        background: radial-gradient(ellipse at center, transparent 70%, rgba(108,83,52,.055) 100%) !important;
+    }
+    #envelope-screen {
+        background:
+            radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.92), transparent 58%),
+            linear-gradient(145deg, #F1E5D2, #FFFDF8 48%, #E8D9C2) !important;
+    }
+    #envelope-screen::before {
+        border-color: rgba(185,154,104,.82) !important;
+        box-shadow: inset 0 0 0 5px rgba(185,154,104,.09),
+                    inset 0 0 0 10px rgba(255,255,255,.58),
+                    0 0 28px rgba(91,71,48,.08) !important;
+    }
+    #envelope-screen::after { border-color: rgba(185,154,104,.42) !important; }
+    .envelope-paper {
+        background:
+            radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.65), transparent 65%),
+            repeating-linear-gradient(135deg, rgba(170,143,104,.035) 0 1px, transparent 1px 7px),
+            linear-gradient(145deg, #FFFDF8, #F8F1E5 56%, #EADCC7) !important;
+    }
+    .envelope-inner-border {
+        inset: 23px !important;
+        border-color: rgba(185,154,104,.76) !important;
+        border-radius: 22px !important;
+        box-shadow: inset 0 0 0 6px rgba(185,154,104,.07),
+                    0 0 32px rgba(91,71,48,.07) !important;
+    }
+    .envelope-inner-border::after {
+        border-color: rgba(185,154,104,.34) !important;
+        border-radius: 16px !important;
+    }
+    .envelope-inner-border::before,
+    .envelope-inner-border::after { color: #B99A68 !important; }
+    .envelope-label {
+        color: #786247 !important;
+        text-shadow: 0 1px 5px rgba(255,255,255,.85) !important;
+    }
+    .open-hint { color: #786247 !important; }
+
+    /* Cream paper flaps, each one opens away from the center. */
+    .envelope-flap {
+        background:
+            radial-gradient(ellipse at 50% 15%, rgba(255,255,255,.75), transparent 65%),
+            linear-gradient(160deg, #FFFDF8, #EDE0CD) !important;
+        border-bottom: 1px solid rgba(185,154,104,.58) !important;
+        filter: drop-shadow(0 8px 10px rgba(91,71,48,.13));
+        transition: transform 1.35s cubic-bezier(.2,.72,.16,1) .12s !important;
+    }
+    .envelope-bottom {
+        background: linear-gradient(20deg, #E6D7C1, #F8F1E5) !important;
+        opacity: 1 !important;
+        transition: transform 1.35s cubic-bezier(.2,.72,.16,1) .30s !important;
+    }
+    .envelope-left, .envelope-right {
+        background: linear-gradient(90deg, #E9DCC8, #FFFDF8 55%, #F1E6D5) !important;
+        transition: transform 1.35s cubic-bezier(.2,.72,.16,1) .20s !important;
+        filter: drop-shadow(0 0 10px rgba(91,71,48,.12));
+    }
+    .envelope-right {
+        background: linear-gradient(270deg, #E9DCC8, #FFFDF8 55%, #F1E6D5) !important;
+    }
+    #envelope-screen.opening .envelope-flap { transform: rotateX(-178deg) !important; }
+    #envelope-screen.opening .envelope-bottom { transform: rotateX(178deg) !important; }
+    #envelope-screen.opening .envelope-left { transform: rotateY(-178deg) !important; }
+    #envelope-screen.opening .envelope-right { transform: rotateY(178deg) !important; }
+    #envelope-screen.opening .envelope-center {
+        opacity: 0 !important;
+        transform: scale(.72) translateY(12px) !important;
+        transition: opacity .42s ease, transform .55s ease !important;
+    }
+
+    /* A pearl wax seal that visibly cracks before the envelope opens. */
+    .wax-seal {
+        color: #806B4B !important;
+        border: 0 !important;
+        background:
+            radial-gradient(ellipse at 31% 22%, rgba(255,255,255,.94) 0 5%, transparent 28%),
+            radial-gradient(ellipse at 68% 78%, rgba(171,143,100,.32), transparent 52%),
+            radial-gradient(circle at 42% 35%, #FFFDF7 0%, #EADCC5 55%, #C8AD7E 100%) !important;
+        box-shadow:
+            0 17px 32px rgba(91,71,48,.22),
+            inset 0 5px 12px rgba(255,255,255,.9),
+            inset 0 -10px 18px rgba(134,104,64,.18),
+            0 0 0 2px rgba(185,154,104,.88),
+            0 0 0 7px rgba(255,253,248,.82),
+            0 0 0 9px rgba(185,154,104,.18) !important;
+        clip-path: polygon(50% 0%,58% 3%,66% 1%,72% 7%,81% 7%,85% 15%,94% 20%,93% 29%,100% 37%,96% 46%,100% 54%,94% 62%,95% 71%,87% 77%,84% 86%,75% 88%,68% 96%,59% 94%,50% 100%,41% 95%,32% 98%,25% 91%,16% 89%,12% 80%,4% 74%,7% 64%,0% 56%,4% 47%,1% 38%,7% 30%,6% 21%,15% 16%,19% 8%,29% 8%,36% 2%,44% 4%);
+        animation: sealFloat 3.5s ease-in-out infinite;
+    }
+    .wax-seal::before {
+        border-color: rgba(185,154,104,.45) !important;
+        box-shadow: inset 0 0 14px rgba(185,154,104,.12);
+    }
+    .wax-seal::after {
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.92), transparent) !important;
+    }
+    .wax-initials {
+        color: #9B7C4F !important;
+        font-family: "Cormorant Garamond", Georgia, serif !important;
+        font-size: clamp(47px, 12vw, 68px) !important;
+        font-weight: 600 !important;
+        letter-spacing: 3px !important;
+        direction: ltr !important;
+        line-height: 1 !important;
+        padding: 0 8px 5px !important;
+        text-shadow: 0 1px 0 #fff, 0 2px 3px rgba(91,71,48,.18) !important;
+    }
+    .wax-shard {
+        position: absolute;
+        z-index: 6;
+        display: block;
+        width: 34%;
+        height: 36%;
+        opacity: 0;
+        pointer-events: none;
+        background: linear-gradient(145deg, #FFFDF7, #D8C4A1);
+        box-shadow: 0 4px 9px rgba(91,71,48,.18);
+    }
+    .shard-one { top: 4%; left: 10%; clip-path: polygon(0 0,100% 12%,54% 100%,20% 65%); }
+    .shard-two { top: 8%; right: 7%; clip-path: polygon(20% 0,100% 0,76% 100%,0 58%); }
+    .shard-three { bottom: 5%; left: 7%; clip-path: polygon(0 18%,85% 0,100% 80%,20% 100%); }
+    .shard-four { bottom: 4%; right: 9%; clip-path: polygon(20% 0,100% 28%,70% 100%,0 76%); }
+    .wax-seal.seal-breaking {
+        animation: waxImpact .62s cubic-bezier(.2,.8,.2,1) both !important;
+    }
+    .wax-seal.seal-broken .wax-initials { opacity: 0; transform: scale(.65); transition: .18s ease; }
+    .wax-seal.seal-broken .wax-shard { opacity: 1; }
+    .wax-seal.seal-broken .shard-one { animation: waxShardOne .9s ease-out forwards; }
+    .wax-seal.seal-broken .shard-two { animation: waxShardTwo .9s ease-out forwards; }
+    .wax-seal.seal-broken .shard-three { animation: waxShardThree .9s ease-out forwards; }
+    .wax-seal.seal-broken .shard-four { animation: waxShardFour .9s ease-out forwards; }
+
+    /* All sections stay in the same pearl-paper family. */
+    .main-paper {
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.98), transparent 62%),
+            radial-gradient(ellipse at 0% 40%, rgba(217,195,155,.15), transparent 36%),
+            radial-gradient(ellipse at 100% 76%, rgba(232,220,200,.22), transparent 36%),
+            linear-gradient(145deg, #FFFDF8, #F4EBDD 65%, #F8F1E5) !important;
+    }
+    .main-paper::before { border-color: rgba(185,154,104,.60) !important; }
+    .section, .section:nth-of-type(odd), .section:nth-of-type(even) {
+        color: #594A3B !important;
+        background: linear-gradient(145deg, rgba(255,253,248,.99), rgba(244,235,221,.97)) !important;
+        border-color: rgba(185,154,104,.72) !important;
+        box-shadow: 0 18px 48px rgba(91,71,48,.09),
+                    inset 0 0 0 1px rgba(255,255,255,.82),
+                    inset 0 0 42px rgba(185,154,104,.055) !important;
+    }
+    .section::before { border-color: rgba(185,154,104,.30) !important; }
+    .section::after { color: rgba(185,154,104,.16) !important; }
+    .section .section-title, .section .hero-names { color: #786247 !important; }
+    .section .section-subtitle, .section .hero-description { color: #8A7967 !important; }
+    .section .hero-kicker, .section .hero-flower, .hero-and,
+    .small-flower { color: #B99A68 !important; }
+    .section.hero {
+        color: #594A3B !important;
+        background: linear-gradient(145deg, #FFFDF8, #F0E5D3) !important;
+        border-color: rgba(185,154,104,.78) !important;
+    }
+    .section.hero .section-title, .section.hero .hero-names { color: #786247 !important; }
+    .section.hero .hero-description { color: #81705E !important; }
+    .section.hero .hero-kicker, .section.hero .hero-flower { color: #B99A68 !important; }
+
+    /* Countdown: editorial typography, luminous numerals and ornamental rhythm. */
+    .countdown-heading {
+        color: #786247 !important;
+        font-size: clamp(32px, 6vw, 49px) !important;
+        line-height: 1.8 !important;
+        letter-spacing: .2px;
+    }
+    .countdown-intro {
+        color: #8A7967 !important;
+        font-size: clamp(15px, 2.4vw, 19px) !important;
+        line-height: 2.25 !important;
+    }
+    .countdown-card {
+        background:
+            radial-gradient(ellipse at 50% 0%, #fff 0%, transparent 62%),
+            linear-gradient(145deg, #FFFDF8, #EDE0CC) !important;
+        border-color: rgba(185,154,104,.76) !important;
+        box-shadow: 0 18px 42px rgba(91,71,48,.10), inset 0 1px 0 #fff !important;
+    }
+    .fog-wrap {
+        background: linear-gradient(145deg, #F8F1E5, #E8DCC8) !important;
+        border-color: rgba(185,154,104,.62) !important;
+        touch-action: none !important;
+    }
+    .fog-wrap .count-unit {
+        position: relative;
+        overflow: hidden;
+        background:
+            radial-gradient(ellipse at 50% 0%, #fff 0%, transparent 68%),
+            linear-gradient(150deg, #FFFEFA, #F0E5D3) !important;
+        border: 1px solid rgba(185,154,104,.52) !important;
+        box-shadow: inset 0 2px 0 #fff, 0 12px 24px rgba(91,71,48,.08) !important;
+    }
+    .fog-wrap .count-unit::before {
+        content: "✧";
+        position: absolute;
+        top: 8px;
+        right: 11px;
+        color: rgba(185,154,104,.55);
+        font-size: 15px;
+    }
+    .fog-wrap .count-number {
+        font-family: "Cormorant Garamond", Georgia, serif !important;
+        font-size: clamp(52px, 8vw, 76px) !important;
+        font-weight: 600 !important;
+        font-variant-numeric: lining-nums tabular-nums;
+        line-height: 1.1 !important;
+        letter-spacing: 1px;
+        color: #786247 !important;
+        text-shadow: 0 2px 0 rgba(255,255,255,.95), 0 7px 18px rgba(185,154,104,.18);
+    }
+    .fog-wrap .count-label {
+        color: #A18458 !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        letter-spacing: .3px;
+    }
+    .fog-instruction {
+        color: rgba(89,74,59,.82) !important;
+        text-shadow: 0 1px 5px rgba(255,255,255,.95) !important;
+    }
+    #fog-canvas { border-radius: 18px !important; }
+
+    /* Organic, hand-drawn gallery silhouettes instead of rigid rectangles. */
+    .gallery-item {
+        padding: 12px !important;
+        border: 1px solid rgba(185,154,104,.78) !important;
+        background: linear-gradient(145deg, #FFFDF8, #E8DCC8 58%, #D7C29F) !important;
+        box-shadow: 0 18px 38px rgba(91,71,48,.13), inset 0 0 0 2px rgba(255,255,255,.78) !important;
+        border-radius: 35px 52px 29px 47px / 42px 31px 55px 28px !important;
+        overflow: visible !important;
+        isolation: isolate;
+    }
+    .gallery-item::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: -5px;
+        border: 1px solid rgba(185,154,104,.55);
+        border-radius: 29px 48px 36px 55px / 32px 48px 27px 51px;
+        transform: rotate(-.65deg);
+        pointer-events: none;
+    }
+    .gallery-item:nth-child(2n) {
+        border-radius: 52px 30px 48px 34px / 30px 52px 32px 48px !important;
+        transform: rotate(.45deg);
+    }
+    .gallery-item:nth-child(2n)::before { transform: rotate(1deg); }
+    .gallery-item:nth-child(3n) {
+        border-radius: 28px 48px 35px 56px / 48px 29px 53px 32px !important;
+        transform: rotate(-.35deg);
+    }
+    .gallery-item img {
+        border: 1px solid rgba(185,154,104,.48) !important;
+        border-radius: 29px 43px 24px 39px / 35px 25px 45px 23px !important;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+    .gallery-item:nth-child(2n) img {
+        border-radius: 43px 24px 40px 28px / 24px 42px 27px 39px !important;
+    }
+    .gallery-item:hover { transform: translateY(-7px) rotate(0deg) scale(1.012); }
+    .gallery-caption { color: #786247 !important; }
+    .gallery-item::after { color: #B99A68 !important; }
+
+    .date-card, .countdown-card, .rsvp-form, .address-card, .video-frame {
+        background: linear-gradient(145deg, #FFFDF8, #F0E5D3) !important;
+        border-color: rgba(185,154,104,.72) !important;
+        box-shadow: 0 14px 34px rgba(91,71,48,.09), inset 0 1px 0 #fff !important;
+    }
+    .date-card .weekday, .date-card .date-number { color: #786247 !important; }
+    .date-card .month, .address-icon { color: #B99A68 !important; }
+    .address-text, .form-group label { color: #786247 !important; }
+    .gold-button, .rsvp-submit {
+        color: #594632 !important;
+        border-color: #B99A68 !important;
+        background: linear-gradient(125deg, #F3E7D1, #D6BF96 58%, #F7EEDC) !important;
+        box-shadow: 0 9px 22px rgba(91,71,48,.13), inset 0 1px 0 #fff !important;
+    }
+    .form-control {
+        color: #594A3B !important;
+        background: rgba(255,253,248,.96) !important;
+        border-color: rgba(185,154,104,.55) !important;
+    }
+    .footer {
+        color: #786247 !important;
+        background: linear-gradient(145deg, #FFFDF8, #EDE0CC) !important;
+        border-color: rgba(185,154,104,.72) !important;
+        box-shadow: 0 18px 42px rgba(91,71,48,.09), inset 0 0 0 6px rgba(185,154,104,.07) !important;
+    }
+    .footer .nastaliq { color: #786247 !important; }
+    .footer-heart { color: #B99A68 !important; }
+    #lightbox { background: rgba(73,59,43,.93) !important; }
+    #lightbox-image { border-color: #C6A875 !important; }
+
+    @keyframes waxImpact {
+        0% { transform: scale(1) rotate(0); filter: brightness(1); }
+        18% { transform: scale(1.12) rotate(-5deg); }
+        36% { transform: scale(.94) rotate(4deg); }
+        52% { transform: scale(1.06) rotate(-2deg); filter: brightness(1.18); }
+        70% { transform: scale(.98) rotate(2deg); }
+        100% { transform: scale(1) rotate(0); filter: brightness(1); }
+    }
+    @keyframes waxShardOne { to { transform: translate(-34px,-45px) rotate(-42deg) scale(.7); opacity: 0; } }
+    @keyframes waxShardTwo { to { transform: translate(39px,-37px) rotate(48deg) scale(.65); opacity: 0; } }
+    @keyframes waxShardThree { to { transform: translate(-38px,39px) rotate(36deg) scale(.72); opacity: 0; } }
+    @keyframes waxShardFour { to { transform: translate(37px,42px) rotate(-52deg) scale(.68); opacity: 0; } }
+
+    @media (max-width: 600px) {
+        .envelope-inner-border { inset: 18px !important; }
+        .wax-seal { width: 132px !important; height: 132px !important; }
+        .countdown-heading { font-size: 32px !important; }
+        .fog-wrap .countdown-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+        .fog-wrap .count-number { font-size: clamp(54px, 15vw, 70px) !important; }
+        .gallery-item { margin: 4px 3px 9px !important; }
+    }
+
     </style>
 </head>
 
@@ -2467,7 +2816,11 @@ PAGE = r"""
                     id="open-envelope"
                     type="button"
                     aria-label="باز کردن دعوت‌نامه">
-                    <span class="wax-initials" aria-hidden="true">ا&nbsp;·&nbsp;ز</span>
+                    <span class="wax-initials" aria-hidden="true">A&nbsp;·&nbsp;Z</span>
+                    <span class="wax-shard shard-one" aria-hidden="true"></span>
+                    <span class="wax-shard shard-two" aria-hidden="true"></span>
+                    <span class="wax-shard shard-three" aria-hidden="true"></span>
+                    <span class="wax-shard shard-four" aria-hidden="true"></span>
                 </button>
 
                 <div class="open-hint">
@@ -2538,11 +2891,11 @@ PAGE = r"""
                 <!-- شمارش معکوس -->
                 <section class="section gold-frame reveal">
                     <h2 class="section-title nastaliq countdown-heading">
-                        شمارشِ لحظه‌ها تا شبِ پیوندِ ما
+                        تا شبِ روشنِ پیوندِ ما
                     </h2>
 
                     <p class="section-subtitle countdown-intro">
-                        هر ثانیه، ما را به جشنِ قشنگِ کنار هم بودن نزدیک‌تر می‌کند
+                        هر تپشِ زمان، ما را به لحظه‌ی دیدار نزدیک‌تر می‌کند
                     </p>
 
                     <div class="countdown-card">
@@ -2771,24 +3124,31 @@ PAGE = r"""
         if (envelopeOpened) return;
         envelopeOpened = true;
 
-        envelopeScreen.classList.add("opening");
+        const seal = openEnvelopeButton;
+        seal.classList.add("seal-breaking");
 
         const music = document.getElementById("background-music");
         if (music) {
             music.volume = 0.45;
             const playPromise = music.play();
-
             if (playPromise && typeof playPromise.catch === "function") {
                 playPromise.catch(() => {});
             }
         }
 
+        // اول مهر ترک می‌خورد و تکه‌های موم از هم جدا می‌شوند.
+        window.setTimeout(() => {
+            seal.classList.add("seal-broken");
+            envelopeScreen.classList.add("opening");
+        }, 620);
+
+        // بعد از باز شدن چهار لَت، سایت نمایان می‌شود.
         window.setTimeout(() => {
             envelopeScreen.classList.add("hidden");
             mainSite.classList.add("visible");
             document.body.classList.remove("locked");
             startReveal();
-        }, 1700);
+        }, 2650);
     }
 
     openEnvelopeButton.addEventListener("click", openEnvelope);
@@ -2802,8 +3162,7 @@ PAGE = r"""
     ).getTime();
 
     const digits = value =>
-        String(value).padStart(2, "0")
-        .replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+        String(value).padStart(2, "0");
 
     function updateCountdown() {
         const now = Date.now();
