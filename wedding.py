@@ -1632,6 +1632,119 @@ PAGE = r"""
         body::before, .hero::after { animation: none !important; }
     }
 
+    
+
+    /* =====================================================
+       Layout correction: semantic sections, no order-based styling
+    ===================================================== */
+    .section {
+        min-height: 0;
+        display: block;
+        justify-content: initial;
+        padding: clamp(30px, 5vw, 58px) clamp(18px, 5vw, 52px);
+        margin: clamp(20px, 3vw, 34px) auto;
+        color: var(--ink);
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.98), transparent 72%),
+            linear-gradient(145deg, rgba(255,250,240,.98), rgba(235,220,194,.96));
+        border-color: rgba(184,138,66,.78);
+        box-shadow:
+            0 18px 48px rgba(40,12,22,.13),
+            inset 0 0 0 1px rgba(255,255,255,.55),
+            inset 0 0 42px rgba(184,138,66,.07);
+    }
+    .section::before {
+        z-index: 0;
+        pointer-events: none;
+    }
+    .section::after {
+        z-index: 0;
+        pointer-events: none;
+        opacity: .48;
+        font-size: clamp(48px, 7vw, 78px);
+    }
+    .section > * {
+        position: relative;
+        z-index: 1;
+    }
+    .section .section-title { color: var(--wine); }
+    .section .section-subtitle { color: var(--muted); }
+    .section .hero-kicker,
+    .section .hero-flower { color: var(--gold); }
+    .section .hero-description { color: var(--muted); }
+
+    /* Only the opening scene is intentionally full-screen and dark. */
+    .section.hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: min(88svh, 900px);
+        color: #f7ead7;
+        background:
+            radial-gradient(ellipse at 50% 35%, rgba(146,66,85,.54), transparent 48%),
+            linear-gradient(150deg, #69283e, #260d19) !important;
+        padding-top: clamp(70px, 12vh, 120px);
+        padding-bottom: clamp(70px, 12vh, 120px);
+    }
+    .section.hero .section-title,
+    .section.hero .hero-names { color: #f8e9cf; }
+    .section.hero .hero-description { color: rgba(250,235,216,.82); }
+    .section.hero .hero-kicker,
+    .section.hero .hero-flower { color: #e6c98e; }
+
+    /* Date and countdown: compact feature panels, not giant empty scenes. */
+    .section:has(.date-card),
+    .section:has(.countdown-card),
+    .section:has(.address-card) {
+        min-height: 0;
+    }
+    .date-card { margin-top: 20px; }
+    .countdown-card { margin-top: 20px; }
+
+    /* Gallery keeps its own natural height as photos are added or removed. */
+    .section:has(.gallery-grid) {
+        min-height: 0;
+        display: block;
+    }
+    .gallery-grid {
+        align-items: start;
+        margin-top: 24px;
+    }
+    .gallery-item { align-self: start; }
+
+    /* Video, address and RSVP are content-led sections. */
+    .section:has(.video-frame),
+    .section:has(.rsvp-form) {
+        min-height: 0;
+        display: block;
+    }
+    .video-frame { margin-top: 24px; }
+    .address-card { margin-top: 24px; }
+    .rsvp-form { margin-top: 24px; }
+
+    .footer {
+        min-height: 0;
+    }
+
+    @media (max-width: 600px) {
+        .section {
+            min-height: 0;
+            display: block;
+            margin: 18px auto;
+            padding: 38px 18px;
+        }
+        .section.hero {
+            display: flex;
+            min-height: 82svh;
+            padding: 72px 18px;
+        }
+        .section::after {
+            font-size: 52px;
+            opacity: .35;
+        }
+        .gallery-grid { grid-template-columns: 1fr !important; }
+    }
+
     </style>
 </head>
 
