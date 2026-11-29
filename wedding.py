@@ -2025,6 +2025,218 @@ PAGE = r"""
                     0 0 16px rgba(185,154,104,.22) !important;
     }
 
+    
+    /* =====================================================
+       PEACOCK & CHAMPAGNE EDITION — refreshed visual palette
+    ===================================================== */
+    :root {
+        --wine: #0B4544 !important;
+        --wine-deep: #082D30 !important;
+        --ruby: #176B68 !important;
+        --gold: #C99D50 !important;
+        --gold-light: #F1D89B !important;
+        --champagne: #E5C98F !important;
+        --pearl: #FFF8EC !important;
+        --paper: #F7EFDF !important;
+        --ink: #173F3D !important;
+        --muted: #647A72 !important;
+        --shadow: rgba(8,45,48,.16) !important;
+    }
+
+    html, body { background: #082D30 !important; color: #173F3D !important; }
+    body::after {
+        background: radial-gradient(ellipse at center, transparent 48%, rgba(5,31,33,.20) 100%) !important;
+    }
+    #envelope-screen {
+        background:
+            radial-gradient(ellipse at 50% 35%, rgba(74,157,143,.34), transparent 42%),
+            radial-gradient(ellipse at center, #176B68 0%, #0B4544 54%, #082D30 100%) !important;
+    }
+    #envelope-screen::before {
+        border-color: rgba(241,216,155,.9) !important;
+        box-shadow: inset 0 0 0 5px rgba(201,157,80,.18),
+                    inset 0 0 0 10px rgba(241,216,155,.08),
+                    inset 0 0 60px rgba(0,0,0,.18) !important;
+    }
+    #envelope-screen::after { border-color: rgba(241,216,155,.48) !important; }
+    .envelope-paper {
+        background:
+            radial-gradient(ellipse at 50% 50%, rgba(255,248,236,.16), transparent 58%),
+            repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 2px, transparent 2px 8px),
+            linear-gradient(145deg, #176B68, #0B4544 56%, #082D30) !important;
+    }
+    .envelope-inner-border { border-color: rgba(241,216,155,.8) !important; }
+    .envelope-inner-border::after { border-color: rgba(241,216,155,.36) !important; }
+    .envelope-inner-border::before,
+    .envelope-inner-border::after { color: #F1D89B !important; }
+    .envelope-label { color: #FFF4D9 !important; }
+    .open-hint { color: #F9EAC8 !important; }
+
+    .wax-seal {
+        border-color: #D8B66F !important;
+        background:
+            radial-gradient(circle at 34% 25%, #B9E0C9, transparent 36%),
+            radial-gradient(circle at 65% 72%, #176B68, transparent 62%),
+            radial-gradient(circle at center, #3B9382, #0B4544 82%) !important;
+        box-shadow: 0 18px 42px rgba(0,0,0,.32),
+                    inset 0 6px 12px rgba(255,255,255,.24),
+                    inset 0 -9px 16px rgba(0,0,0,.22),
+                    0 0 0 2px #F1D89B,
+                    0 0 0 8px rgba(201,157,80,.24) !important;
+    }
+    .wax-seal::before { border-color: rgba(255,248,236,.65) !important; }
+
+    /* چهار لَت واقعی پاکت؛ از بالا، پایین، چپ و راست باز می‌شوند. */
+    .envelope-center { z-index: 8 !important; }
+    .envelope-flap {
+        z-index: 5 !important;
+        background: linear-gradient(160deg, #2A8278, #0B4544) !important;
+        border-bottom-color: rgba(241,216,155,.7) !important;
+        transform-origin: top center;
+        backface-visibility: visible;
+    }
+    .envelope-bottom {
+        z-index: 3 !important;
+        height: 53% !important;
+        background: linear-gradient(20deg, #082D30, #176B68) !important;
+        opacity: 1 !important;
+        transform-origin: bottom center;
+        transition: transform 1.25s cubic-bezier(.7,0,.2,1);
+    }
+    .envelope-left, .envelope-right {
+        position: absolute;
+        top: 0;
+        width: 51%;
+        height: 100%;
+        pointer-events: none;
+        transition: transform 1.25s cubic-bezier(.7,0,.2,1);
+        backface-visibility: visible;
+    }
+    .envelope-left {
+        z-index: 4;
+        left: 0;
+        transform-origin: left center;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+        background: linear-gradient(90deg, #082D30, #176B68);
+    }
+    .envelope-right {
+        z-index: 4;
+        right: 0;
+        transform-origin: right center;
+        clip-path: polygon(100% 0, 0 50%, 100% 100%);
+        background: linear-gradient(270deg, #082D30, #176B68);
+    }
+    #envelope-screen.opening .envelope-flap { transform: rotateX(180deg); }
+    #envelope-screen.opening .envelope-bottom { transform: rotateX(-180deg); }
+    #envelope-screen.opening .envelope-left { transform: rotateY(-180deg); }
+    #envelope-screen.opening .envelope-right { transform: rotateY(180deg); }
+
+    .main-paper {
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.96), transparent 62%),
+            radial-gradient(ellipse at 0% 40%, rgba(74,157,143,.13), transparent 34%),
+            radial-gradient(ellipse at 100% 75%, rgba(201,157,80,.12), transparent 36%),
+            linear-gradient(145deg, #FFF8EC, #F2E7D4) !important;
+    }
+    .main-paper::before { border-color: rgba(201,157,80,.7) !important; }
+    .section, .section:nth-of-type(odd), .section:nth-of-type(even) {
+        color: #173F3D !important;
+        background: linear-gradient(145deg, rgba(255,252,244,.98), rgba(241,231,211,.97)) !important;
+        border-color: rgba(201,157,80,.82) !important;
+        box-shadow: 0 18px 48px rgba(8,45,48,.12),
+                    inset 0 0 0 1px rgba(255,255,255,.8),
+                    inset 0 0 42px rgba(201,157,80,.07) !important;
+    }
+    .section::before { border-color: rgba(201,157,80,.34) !important; }
+    .section::after { color: rgba(23,107,104,.14) !important; }
+    .section .section-title, .section .hero-names { color: #0B4544 !important; }
+    .section .section-subtitle, .section .hero-description { color: #647A72 !important; }
+    .section .hero-kicker, .section .hero-flower, .hero-and,
+    .small-flower { color: #B88B42 !important; }
+
+    .section.hero {
+        color: #FFF8EC !important;
+        background:
+            radial-gradient(ellipse at 50% 25%, rgba(74,157,143,.34), transparent 58%),
+            linear-gradient(145deg, #176B68, #082D30) !important;
+        border-color: rgba(226,194,126,.95) !important;
+    }
+    .section.hero .section-title, .section.hero .hero-names { color: #FFF4D9 !important; }
+    .section.hero .hero-description { color: rgba(255,248,236,.86) !important; }
+    .section.hero .hero-kicker, .section.hero .hero-flower { color: #F1D89B !important; }
+
+    .date-card, .countdown-card, .rsvp-form {
+        background: linear-gradient(145deg, #FFFCF4, #EFE1C7) !important;
+        border-color: rgba(201,157,80,.78) !important;
+        box-shadow: 0 14px 34px rgba(8,45,48,.10),
+                    inset 0 1px 0 #fff !important;
+    }
+    .date-card .weekday, .date-card .date-number, .count-number { color: #0B4544 !important; }
+    .date-card .month { color: #B88B42 !important; }
+    .count-unit {
+        background: linear-gradient(145deg, #FFFDF8, #F2E8D6) !important;
+        border-color: rgba(201,157,80,.5) !important;
+    }
+    .fog-wrap {
+        display: block;
+        min-height: 0 !important;
+        margin-top: 22px;
+        padding: 10px;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #F7EBD4, #E8D4B2) !important;
+        border-color: rgba(184,139,66,.72) !important;
+        touch-action: none !important;
+    }
+    .fog-wrap .countdown-grid { position: relative; z-index: 1; }
+    #fog-canvas { z-index: 3 !important; touch-action: none !important; }
+    .fog-instruction {
+        z-index: 4 !important;
+        bottom: 4px !important;
+        color: rgba(23,63,61,.86) !important;
+        font-weight: 600;
+        text-shadow: 0 1px 5px rgba(255,255,255,.95) !important;
+    }
+
+    .gallery-item, .video-frame {
+        background: linear-gradient(145deg, #FFF9EA, #DCC69B) !important;
+        border-color: #C99D50 !important;
+    }
+    .gallery-caption, .address-text, .form-group label { color: #0B4544 !important; }
+    .address-card {
+        background: linear-gradient(145deg, #FFFCF4, #EFE1C7) !important;
+        border-color: rgba(201,157,80,.75) !important;
+    }
+    .address-icon { color: #B88B42 !important; }
+    .gold-button, .rsvp-submit {
+        color: #FFF8EC !important;
+        border-color: #E7C77F !important;
+        background: linear-gradient(125deg, #238276, #0B4544 58%, #082D30) !important;
+        box-shadow: 0 10px 24px rgba(8,45,48,.22),
+                    inset 0 1px 0 rgba(255,255,255,.2) !important;
+    }
+    .form-control {
+        color: #173F3D !important;
+        background: rgba(255,252,244,.96) !important;
+        border-color: rgba(201,157,80,.58) !important;
+    }
+    .footer {
+        color: #FFF4D9 !important;
+        background: linear-gradient(145deg, #176B68, #082D30) !important;
+        border-color: rgba(241,216,155,.8) !important;
+    }
+    .footer .nastaliq { color: #FFF4D9 !important; }
+    .footer-heart { color: #F1D89B !important; }
+    #lightbox { background: rgba(5,31,33,.94) !important; }
+    #lightbox-image { border-color: #D2AA61 !important; }
+    .lightbox-close { color: #0B4544 !important; background: #FFF8EC !important; }
+
+    @media (max-width: 600px) {
+        .envelope-inner-border { inset: 25px !important; }
+        .wax-seal { width: 128px !important; height: 128px !important; }
+        .fog-wrap { padding: 7px; }
+        .fog-wrap .count-unit { padding: 13px 2px; }
+    }
+
     </style>
 </head>
 
@@ -2041,6 +2253,8 @@ PAGE = r"""
             <div class="envelope-paper"></div>
             <div class="envelope-inner-border"></div>
             <div class="envelope-bottom"></div>
+            <div class="envelope-left"></div>
+            <div class="envelope-right"></div>
             <div class="envelope-flap"></div>
 
             <div class="envelope-center">
@@ -2131,42 +2345,33 @@ PAGE = r"""
                     </p>
 
                     <div class="countdown-card">
-                        <div class="countdown-grid" id="countdown">
-                            <div class="count-unit">
-                                <span class="count-number" id="days">۰۰</span>
-                                <span class="count-label">روز</span>
-                            </div>
-
-                            <div class="count-unit">
-                                <span class="count-number" id="hours">۰۰</span>
-                                <span class="count-label">ساعت</span>
-                            </div>
-
-                            <div class="count-unit">
-                                <span class="count-number" id="minutes">۰۰</span>
-                                <span class="count-label">دقیقه</span>
-                            </div>
-
-                            <div class="count-unit">
-                                <span class="count-number" id="seconds">۰۰</span>
-                                <span class="count-label">ثانیه</span>
-                            </div>
-                        </div>
-
                         <div class="fog-wrap" id="fog-wrap">
-                            <div class="fog-message">
-                                <strong class="nastaliq">
-                                    قرار عاشقانه ما
-                                </strong>
-                                <span>
-                                    تاریخ دیدارمان را با لمس مه آشکار کن
-                                </span>
+                            <div class="countdown-grid" id="countdown">
+                                <div class="count-unit">
+                                    <span class="count-number" id="days">۰۰</span>
+                                    <span class="count-label">روز</span>
+                                </div>
+
+                                <div class="count-unit">
+                                    <span class="count-number" id="hours">۰۰</span>
+                                    <span class="count-label">ساعت</span>
+                                </div>
+
+                                <div class="count-unit">
+                                    <span class="count-number" id="minutes">۰۰</span>
+                                    <span class="count-label">دقیقه</span>
+                                </div>
+
+                                <div class="count-unit">
+                                    <span class="count-number" id="seconds">۰۰</span>
+                                    <span class="count-label">ثانیه</span>
+                                </div>
                             </div>
 
                             <canvas id="fog-canvas"></canvas>
 
                             <div class="fog-instruction">
-                                انگشتت را روی مه حرکت بده
+                                انگشتت را روی خود ساعت حرکت بده تا زمان آشکار شود
                             </div>
                         </div>
                     </div>
