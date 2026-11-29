@@ -2585,6 +2585,10 @@ PAGE = r"""
     .shard-two { top: 8%; right: 7%; clip-path: polygon(20% 0,100% 0,76% 100%,0 58%); }
     .shard-three { bottom: 5%; left: 7%; clip-path: polygon(0 18%,85% 0,100% 80%,20% 100%); }
     .shard-four { bottom: 4%; right: 9%; clip-path: polygon(20% 0,100% 28%,70% 100%,0 76%); }
+    .wax-seal {
+        clip-path: none !important;
+        border-radius: 48% 52% 47% 53% / 52% 46% 54% 48% !important;
+    }
     .wax-seal.seal-breaking {
         animation: waxImpact .62s cubic-bezier(.2,.8,.2,1) both !important;
     }
