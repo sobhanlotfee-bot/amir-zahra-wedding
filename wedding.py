@@ -77,7 +77,11 @@ PAGE = r"""
     *{box-sizing:border-box}
     html,body{margin:0;min-height:100%;background:#090909;color:#f0d9a7}
     body{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-weight:500;letter-spacing:0}
-    .invitation{min-height:100svh;width:100%;display:flex;align-items:flex-start;justify-content:center;padding:105px 22px 38px;background:#090909;text-align:center}
+    .intro{position:fixed;inset:0;z-index:10;background:#000;display:flex;align-items:center;justify-content:center;padding:16px}
+    .intro video{display:block;width:100%;height:100%;object-fit:contain}
+    .skip-intro{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #9a7a49;border-radius:30px;background:rgba(0,0,0,.68);color:#f0d9a7;padding:10px 24px;font:600 17px "Markazi Text",serif;cursor:pointer}
+    .invitation{display:none;min-height:100svh;width:100%;align-items:flex-start;justify-content:center;padding:105px 22px 38px;background:#090909;text-align:center}
+    .invitation.show{display:flex}
     .content{width:min(100%,560px);margin:auto}
     .eyebrow{font-family:"Noto Naskh Arabic",serif;font-size:12px;font-weight:600;letter-spacing:1px;color:#c5a36d;margin-bottom:24px}
     .poem{font-family:"Noto Nastaliq Urdu",Gulzar,serif;font-size:clamp(21px,5.6vw,29px);font-weight:400;line-height:3.05;color:#ead8b8;margin:0 auto 22px;text-shadow:0 0 18px rgba(201,167,107,.12)}
@@ -103,7 +107,14 @@ PAGE = r"""
   </style>
 </head>
 <body>
-  <main class="invitation">
+  <section class="intro" id="intro">
+    <video id="introVideo" autoplay muted playsinline controls preload="auto">
+      <source src="/static/intro.mp4" type="video/mp4">
+      مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
+    </video>
+    <button class="skip-intro" id="skipIntro" type="button">ورود به دعوت‌نامه</button>
+  </section>
+  <main class="invitation" id="invitation">
     <article class="content">
       <div class="eyebrow step s1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <p class="poem">
@@ -123,6 +134,34 @@ PAGE = r"""
       <p class="closing step s14">به امید دیدار شما در زیباترین شب زندگی‌مان.</p>
     </article>
   </main>
+  <script>
+    (function () {
+      const intro = document.getElementById("intro");
+      const video = document.getElementById("introVideo");
+      const invitation = document.getElementById("invitation");
+      const skip = document.getElementById("skipIntro");
+      let opened = false;
+
+      function openInvitation() {
+        if (opened) return;
+        opened = true;
+        try { video.pause(); } catch (e) {}
+        intro.remove();
+        invitation.classList.add("show");
+        window.scrollTo(0, 0);
+      }
+
+      video.addEventListener("ended", openInvitation);
+      video.addEventListener("error", openInvitation);
+      skip.addEventListener("click", openInvitation);
+      const playAttempt = video.play();
+      if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.catch(function () {
+          skip.textContent = "برای تماشای فیلم پخش را بزنید؛ یا ورود به دعوت‌نامه";
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
 """
