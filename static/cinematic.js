@@ -140,4 +140,10 @@
     }, 10500);
   }
 
+
+  // Keep the backdrop static and let the floating text sequence run before opening.
+  if (intro && !reduceMotion) {
+    document.body.style.overflow = "hidden";
+  }
+
 })();
