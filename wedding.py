@@ -82,6 +82,7 @@ PAGE = r"""
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/cinematic.css">
 <style>
 @font-face {
   font-family: "IranNastaliq";
@@ -270,6 +271,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 <div class="music-caption" id="music-caption">موسیقی مراسم · برای پخش لمس کنید</div>
 {% endif %}
 
+<script src="/static/cinematic.js" defer></script>
 <script>
 const cover = document.getElementById("cover");
 const invitation = document.getElementById("invitation");
