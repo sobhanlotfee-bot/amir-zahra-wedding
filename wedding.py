@@ -91,12 +91,12 @@ PAGE = r"""
     .address{font-size:13px;line-height:2.1;color:#bcae91;margin:0 auto;max-width:470px}
     .map{display:inline-block;margin-top:15px;color:#c9a76b;text-decoration:none;font-size:13px;border-bottom:1px solid #80643b;padding-bottom:4px}
     .closing{font-family:Gulzar,"Noto Naskh Arabic",serif;font-size:23px;line-height:2;color:#e8d4af;margin:20px 0 0}
-    .step{opacity:0;transform:translateY(-18px);animation:appear-down .95s cubic-bezier(.2,.7,.25,1) forwards}
-    .s1{animation-delay:.25s}.s2{animation-delay:.9s}.s3{animation-delay:1.55s}
-    .s4{animation-delay:2.2s}.s5{animation-delay:2.85s}.s6{animation-delay:3.5s}
-    .s7{animation-delay:4.15s}.s8{animation-delay:4.8s}.s9{animation-delay:5.45s}
-    .s10{animation-delay:6.1s}.s11{animation-delay:6.75s}.s12{animation-delay:7.4s}
-    .s13{animation-delay:8.05s}.s14{animation-delay:8.7s}
+    .step{opacity:0;transform:translateY(-14px);animation:appear-down 1.25s cubic-bezier(.2,.7,.25,1) forwards}
+    .s1{animation-delay:.5s}.s2{animation-delay:2s}.s3{animation-delay:3.7s}
+    .s4{animation-delay:5.4s}.s5{animation-delay:7.1s}.s6{animation-delay:8.8s}
+    .s7{animation-delay:10.5s}.s8{animation-delay:12.2s}.s9{animation-delay:13.9s}
+    .s10{animation-delay:15.6s}.s11{animation-delay:17.3s}.s12{animation-delay:19s}
+    .s13{animation-delay:20.7s}.s14{animation-delay:22.4s}
     @keyframes appear-down{to{opacity:1;transform:translateY(0)}}
     @media(prefers-reduced-motion:reduce){.step{opacity:1;transform:none;animation:none}}
     @media(max-height:760px){.invitation{align-items:flex-start;padding-top:72px;padding-bottom:24px}.poem{margin-bottom:10px}.rule{margin:12px auto}.closing{margin-top:12px}}
