@@ -79,38 +79,46 @@ PAGE = r"""
     body{font-family:Vazirmatn,Tahoma,sans-serif}
     .invitation{min-height:100svh;width:100%;display:flex;align-items:center;justify-content:center;padding:38px 22px;background:#090909;text-align:center}
     .content{width:min(100%,560px);margin:auto}
-    .eyebrow{font-size:10px;letter-spacing:3px;color:#b99155;margin-bottom:22px}
-    .poem{font-family:Amiri,serif;font-size:clamp(20px,5.3vw,26px);line-height:2;color:#d9c7a4;margin:0 auto 20px}
+    .eyebrow{font-size:10px;letter-spacing:3px;color:#b99155;margin-bottom:20px}
+    .poem{font-family:Amiri,serif;font-size:clamp(19px,5vw,25px);line-height:1.9;color:#d9c7a4;margin:0 auto 16px}
+    .poem span{display:block}
     .names{font-family:Amiri,serif;font-size:clamp(42px,11vw,62px);font-weight:400;line-height:1.5;color:#f0d9a7;margin:4px 0}
     .names span{font-size:.48em;color:#b99155;padding:0 7px}
-    .wish{font-family:Amiri,serif;font-size:21px;color:#d9c7a4;margin:8px 0 22px}
-    .rule{width:75px;height:1px;background:#80643b;margin:22px auto}
-    .details{font-size:15px;line-height:2.2;color:#e3d2b1;margin:4px 0}
-    .venue{font-size:17px;color:#f0d9a7;margin:15px 0 5px}
-    .address{font-size:13px;line-height:2.2;color:#bcae91;margin:0 auto;max-width:470px}
-    .map{display:inline-block;margin-top:18px;color:#c9a76b;text-decoration:none;font-size:13px;border-bottom:1px solid #80643b;padding-bottom:4px}
-    .closing{font-family:Amiri,serif;font-size:20px;color:#d9c7a4;margin:24px 0 0}
-    @media(max-height:700px){.invitation{padding-top:22px;padding-bottom:22px}.poem{margin-bottom:10px}.rule{margin:13px auto}.closing{margin-top:14px}}
+    .wish{font-family:Amiri,serif;font-size:20px;line-height:1.9;color:#d9c7a4;margin:8px 0 18px}
+    .rule{width:65px;height:1px;background:#80643b;margin:17px auto}
+    .details{font-size:15px;line-height:2;color:#e3d2b1;margin:3px 0}
+    .venue{font-size:17px;color:#f0d9a7;margin:12px 0 5px}
+    .address{font-size:13px;line-height:2.1;color:#bcae91;margin:0 auto;max-width:470px}
+    .map{display:inline-block;margin-top:15px;color:#c9a76b;text-decoration:none;font-size:13px;border-bottom:1px solid #80643b;padding-bottom:4px}
+    .closing{font-family:Amiri,serif;font-size:19px;line-height:1.9;color:#d9c7a4;margin:20px 0 0}
+    .step{opacity:0;transform:translateY(-18px);animation:appear-down .95s cubic-bezier(.2,.7,.25,1) forwards}
+    .s1{animation-delay:.3s}.s2{animation-delay:1.1s}.s3{animation-delay:1.9s}
+    .s4{animation-delay:2.7s}.s5{animation-delay:3.5s}.s6{animation-delay:4.3s}
+    .s7{animation-delay:5.1s}.s8{animation-delay:5.9s}.s9{animation-delay:6.7s}
+    @keyframes appear-down{to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){.step{opacity:1;transform:none;animation:none}}
+    @media(max-height:760px){.invitation{align-items:flex-start;padding-top:24px;padding-bottom:24px}.poem{margin-bottom:10px}.rule{margin:12px auto}.closing{margin-top:12px}}
   </style>
 </head>
 <body>
   <main class="invitation">
     <article class="content">
-      <div class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-      <p class="poem">به شوقِ لحظه‌ای که عشق، آغازِ سفر باشد<br>
-      دو قلبِ خسته از دوری، کنارِ هم قرار باشد<br>
-      بهارِ زندگی از مهرِ پیوندی شکوفا شد<br>
-      چه زیبا می‌شود وقتی شما هم در کنار ما باشید</p>
-      <div class="rule"></div>
-      <h1 class="names">{{ groom }} <span>و</span> {{ bride }}</h1>
-      <p class="wish">با افتخار، شما را به جشن آغاز زندگی مشترکمان دعوت می‌کنیم.</p>
-      <div class="rule"></div>
-      <p class="details">{{ wedding_date }}</p>
-      <p class="details">ساعت {{ wedding_time }}</p>
-      <div class="venue">تالار پذیرایی فریال</div>
-      <p class="address">{{ address }}</p>
-      <a class="map" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
-      <p class="closing">حضور شما، زیباییِ جشن ماست؛ چشم‌انتظار دیدارتان هستیم.</p>
+      <div class="eyebrow step s1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <p class="poem step s2">
+        <span>چه خوش‌تر از بهاری که به عشق آراسته باشد</span>
+        <span>دو دل هم‌خانه گردند و جهان دلخواسته باشد</span>
+        <span>امشب آغاز قصه‌ای‌ست از مهر و روشنایی</span>
+        <span>که با دعای خوبان، تا همیشه پابرجا باشد</span>
+      </p>
+      <div class="rule step s3"></div>
+      <h1 class="names step s4">{{ groom }} <span>و</span> {{ bride }}</h1>
+      <p class="wish step s5">با شوق و مهر، شما را به جشن پیوند و آغاز زندگی مشترکمان فرامی‌خوانیم؛<br>بودنتان شادی این شب را کامل‌تر می‌کند.</p>
+      <div class="rule step s6"></div>
+      <p class="details step s7">{{ wedding_date }} <span> | </span> ساعت {{ wedding_time }}</p>
+      <div class="venue step s8">تالار پذیرایی فریال</div>
+      <p class="address step s8">{{ address }}</p>
+      <a class="map step s9" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
+      <p class="closing step s9">به امید دیدار شما در زیباترین شب زندگی‌مان.</p>
     </article>
   </main>
 </body>
