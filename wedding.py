@@ -69,162 +69,50 @@ PAGE = r"""
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090909">
   <meta name="description" content="دعوت‌نامه جشن پیوند امیر و زهرا">
-  <title>دعوت‌نامه عروسی امیر و زهرا</title>
+  <title>دعوت‌نامه امیر و زهرا</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/cinematic.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:#090909;color:#f0d9a7}
+    body{font-family:Vazirmatn,Tahoma,sans-serif}
+    .invitation{min-height:100svh;width:100%;display:flex;align-items:center;justify-content:center;padding:38px 22px;background:#090909;text-align:center}
+    .content{width:min(100%,560px);margin:auto}
+    .eyebrow{font-size:10px;letter-spacing:3px;color:#b99155;margin-bottom:22px}
+    .poem{font-family:Amiri,serif;font-size:clamp(20px,5.3vw,26px);line-height:2;color:#d9c7a4;margin:0 auto 20px}
+    .names{font-family:Amiri,serif;font-size:clamp(42px,11vw,62px);font-weight:400;line-height:1.5;color:#f0d9a7;margin:4px 0}
+    .names span{font-size:.48em;color:#b99155;padding:0 7px}
+    .wish{font-family:Amiri,serif;font-size:21px;color:#d9c7a4;margin:8px 0 22px}
+    .rule{width:75px;height:1px;background:#80643b;margin:22px auto}
+    .details{font-size:15px;line-height:2.2;color:#e3d2b1;margin:4px 0}
+    .venue{font-size:17px;color:#f0d9a7;margin:15px 0 5px}
+    .address{font-size:13px;line-height:2.2;color:#bcae91;margin:0 auto;max-width:470px}
+    .map{display:inline-block;margin-top:18px;color:#c9a76b;text-decoration:none;font-size:13px;border-bottom:1px solid #80643b;padding-bottom:4px}
+    .closing{font-family:Amiri,serif;font-size:20px;color:#d9c7a4;margin:24px 0 0}
+    @media(max-height:700px){.invitation{padding-top:22px;padding-bottom:22px}.poem{margin-bottom:10px}.rule{margin:13px auto}.closing{margin-top:14px}}
+  </style>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-
-  <section class="intro" id="intro" aria-label="پاکت دعوت‌نامه">
-    <div class="intro-grain"></div>
-    <div class="text-only-sequence" aria-label="دعوت‌نامه امیر و زهرا">
-      <div class="floating-copy copy-one"><span class="overline">A STORY WRITTEN IN THE STARS</span><strong>بعضی آغازها، برای همیشه‌اند</strong><i>✧</i></div>
-      <div class="floating-copy copy-two"><span class="overline">TWO HEARTS · ONE PROMISE</span><strong>{{ groom }} <em>و</em> {{ bride }}</strong><i>✦</i></div>
-      <div class="floating-copy copy-three"><span class="overline">SAVE OUR DATE</span><strong>{{ wedding_date }}</strong><small>ساعت {{ wedding_time }}</small><i>✧</i></div>
-      <div class="floating-copy copy-four"><span class="overline">YOU ARE INVITED</span><strong>منتظر دیدار شما هستیم</strong><i>❦</i></div>
-    </div>
-    <div class="intro-copy">
-      <span class="overline">A CELEBRATION OF LOVE</span>
-      <p>یک دعوت ویژه برای شما</p>
-    </div>
-
-    <div class="envelope-scene">
-      <div class="envelope-shadow"></div>
-      <div class="envelope">
-        <div class="envelope-back"></div>
-        <div class="letter">
-          <span class="letter-kicker">با عشق دعوتید به</span>
-          <span class="letter-names">{{ groom }} <i>و</i> {{ bride }}</span>
-          <span class="letter-date">{{ wedding_date }}</span>
-          <span class="letter-ornament">✦ ✧ ✦</span>
-        </div>
-        <div class="envelope-pocket"></div>
-        <div class="envelope-flap"></div>
-        <div class="wax-seal"><span>A <b>&</b> Z</span></div>
-        <div class="envelope-front-line"></div>
-      </div>
-    </div>
-
-    <div class="intro-bottom">
-      <div class="intro-names">{{ groom }} <span>×</span> {{ bride }}</div>
-      <button class="open-invitation" id="open-invitation" type="button">
-        <span>گشودن دعوت‌نامه</span><b>✦</b>
-      </button>
-      <small>برای ورود، مهر طلایی را بگشایید</small>
-    </div>
-    <div class="intro-corner corner-top">✧</div>
-    <div class="intro-corner corner-bottom">✧</div>
-  </section>
-
-  <main class="page" id="page">
-    <header class="hero section-shell">
-      <span class="eyebrow">A NEW CHAPTER BEGINS</span>
-      <div class="hero-ornament">✧ ─── ❦ ─── ✧</div>
-      <p class="hero-intro">به نام عشق، به نام آغاز</p>
-      <h1 class="hero-names">{{ groom }} <span>و</span> {{ bride }}</h1>
-      <p class="hero-message">با مهر و شادی، آغاز زندگی مشترکمان را در کنار شما جشن می‌گیریم.</p>
-      <div class="gold-rule"></div>
-      <p class="date-line">{{ wedding_date }} <span>·</span> ساعت {{ wedding_time }}</p>
-    </header>
-
-    <section class="countdown-section section-shell">
-      <span class="eyebrow">SAVE THE DATE</span>
-      <h2 class="section-title">تا دیدارمان</h2>
-      <div class="countdown" id="countdown" aria-live="off">
-        <div class="time-unit"><b>--</b><span>روز</span></div>
-        <div class="time-unit"><b>--</b><span>ساعت</span></div>
-        <div class="time-unit"><b>--</b><span>دقیقه</span></div>
-        <div class="time-unit"><b>--</b><span>ثانیه</span></div>
-      </div>
-    </section>
-
-    <section class="details-section section-shell">
-      <span class="eyebrow">THE WEDDING</span>
-      <h2 class="section-title">قرار عاشقانه ما</h2>
-      <div class="detail-grid">
-        <article class="detail-card">
-          <span class="detail-icon">✧</span>
-          <span class="detail-label">روز جشن</span>
-          <strong>{{ wedding_date }}</strong>
-        </article>
-        <article class="detail-card">
-          <span class="detail-icon">◷</span>
-          <span class="detail-label">زمان پذیرایی</span>
-          <strong>{{ wedding_time }}</strong>
-        </article>
-      </div>
-      <div class="venue-card">
-        <span class="venue-icon">⌖</span>
-        <span class="detail-label">میزبان لحظه‌های شیرین ما</span>
-        <h3>تالار پذیرایی فریال</h3>
-        <p>{{ address }}</p>
-        <a class="gold-button" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مسیریابی تالار <span>↗</span></a>
-      </div>
-    </section>
-
-    {% if photos %}
-    <section class="gallery-section section-shell">
-      <span class="eyebrow">OUR MEMORIES</span>
-      <h2 class="section-title">قاب‌هایی از خاطره</h2>
-      <div class="gallery">
-        {% for photo in photos %}<figure><img src="{{ photo }}" alt="خاطره‌ای از امیر و زهرا" loading="lazy"></figure>{% endfor %}
-      </div>
-    </section>
-    {% endif %}
-
-    {% if video_exists %}
-    <section class="video-section section-shell">
-      <span class="eyebrow">A LITTLE MOMENT</span>
-      <h2 class="section-title">لحظه‌های ما</h2>
-      <video class="memory-video" controls playsinline preload="metadata">
-        <source src="/static/wedding.mp4" type="video/mp4">
-      </video>
-    </section>
-    {% endif %}
-
-    <section class="rsvp-section section-shell">
-      <span class="eyebrow">KINDLY REPLY</span>
-      <h2 class="section-title">قدم‌رنجه می‌فرمایید؟</h2>
-      <p class="section-description">لطفاً ما را از افتخار حضورتان آگاه کنید.</p>
-      {% if message %}<div class="form-message">{{ message }}</div>{% endif %}
-      <form class="rsvp-form" method="POST" action="/">
-        <label for="guest-name">نام و نام خانوادگی</label>
-        <input id="guest-name" name="name" maxlength="80" autocomplete="name" required placeholder="نام شما">
-        <label for="guest-count">تعداد نفرات</label>
-        <select id="guest-count" name="count" required>
-          <option value="1">۱ نفر</option><option value="2">۲ نفر</option><option value="3">۳ نفر</option>
-          <option value="4">۴ نفر</option><option value="5">۵ نفر</option><option value="6">۶ نفر</option>
-        </select>
-        <label for="attendance">وضعیت حضور</label>
-        <select id="attendance" name="attendance" required>
-          <option value="حضور دارم">با افتخار می‌آیم</option>
-          <option value="متأسفانه نمی‌توانم بیایم">متأسفانه امکان حضور ندارم</option>
-        </select>
-        <button class="gold-button submit-button" type="submit">ثبت پاسخ <span>✦</span></button>
-      </form>
-    </section>
-
-    <footer class="footer section-shell">
-      <div class="footer-ornament">❦</div>
-      <p>چشم‌انتظار دیدار شماییم</p>
-      <strong>{{ groom }} <span>و</span> {{ bride }}</strong>
-      <small>با عشق، برای همیشه</small>
-    </footer>
+  <main class="invitation">
+    <article class="content">
+      <div class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <p class="poem">به شوقِ لحظه‌ای که عشق، آغازِ سفر باشد<br>
+      دو قلبِ خسته از دوری، کنارِ هم قرار باشد<br>
+      بهارِ زندگی از مهرِ پیوندی شکوفا شد<br>
+      چه زیبا می‌شود وقتی شما هم در کنار ما باشید</p>
+      <div class="rule"></div>
+      <h1 class="names">{{ groom }} <span>و</span> {{ bride }}</h1>
+      <p class="wish">با افتخار، شما را به جشن آغاز زندگی مشترکمان دعوت می‌کنیم.</p>
+      <div class="rule"></div>
+      <p class="details">{{ wedding_date }}</p>
+      <p class="details">ساعت {{ wedding_time }}</p>
+      <div class="venue">تالار پذیرایی فریال</div>
+      <p class="address">{{ address }}</p>
+      <a class="map" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
+      <p class="closing">حضور شما، زیباییِ جشن ماست؛ چشم‌انتظار دیدارتان هستیم.</p>
+    </article>
   </main>
-
-  {% if music_exists %}
-  <audio id="wedding-music" src="/static/music.mp3" loop preload="none"></audio>
-  <button class="music-toggle" id="music-toggle" type="button" aria-label="پخش یا توقف موسیقی" title="موسیقی">♫</button>
-  {% endif %}
-
-  <script>
-    window.WEDDING_CONFIG = { countdownDate: {{ countdown_date | tojson }}, hasMusic: {{ music_exists | tojson }} };
-  </script>
-  <script src="/static/cinematic.js" defer></script>
 </body>
 </html>
 """
