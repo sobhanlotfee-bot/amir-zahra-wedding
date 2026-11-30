@@ -81,24 +81,11 @@ PAGE = r"""
 
   <section class="intro" id="intro" aria-label="پاکت دعوت‌نامه">
     <div class="intro-grain"></div>
-    <div class="film-sequence" aria-hidden="true">
-      <div class="film-scene film-scene-one">
-        <span class="film-kicker">A STORY WRITTEN IN THE STARS</span>
-        <strong>بعضی آغازها، برای همیشه‌اند</strong><i>✧</i>
-      </div>
-      <div class="film-scene film-scene-two">
-        <span class="film-kicker">TWO HEARTS · ONE PROMISE</span>
-        <strong>{{ groom }} <em>و</em> {{ bride }}</strong><i>✦</i>
-      </div>
-      <div class="film-scene film-scene-three">
-        <span class="film-kicker">SAVE OUR DATE</span>
-        <strong>{{ wedding_date }}</strong><small>ساعت {{ wedding_time }}</small><i>✧</i>
-      </div>
-      <div class="film-scene film-scene-four">
-        <span class="film-kicker">YOU ARE INVITED</span>
-        <strong>منتظر دیدار شما هستیم</strong><i>❦</i>
-      </div>
-      <div class="film-vignette"></div>
+    <div class="text-only-sequence" aria-label="دعوت‌نامه امیر و زهرا">
+      <div class="floating-copy copy-one"><span class="overline">A STORY WRITTEN IN THE STARS</span><strong>بعضی آغازها، برای همیشه‌اند</strong><i>✧</i></div>
+      <div class="floating-copy copy-two"><span class="overline">TWO HEARTS · ONE PROMISE</span><strong>{{ groom }} <em>و</em> {{ bride }}</strong><i>✦</i></div>
+      <div class="floating-copy copy-three"><span class="overline">SAVE OUR DATE</span><strong>{{ wedding_date }}</strong><small>ساعت {{ wedding_time }}</small><i>✧</i></div>
+      <div class="floating-copy copy-four"><span class="overline">YOU ARE INVITED</span><strong>منتظر دیدار شما هستیم</strong><i>❦</i></div>
     </div>
     <div class="intro-copy">
       <span class="overline">A CELEBRATION OF LOVE</span>
