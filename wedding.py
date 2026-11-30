@@ -77,7 +77,7 @@ PAGE = r"""
     *{box-sizing:border-box}
     html,body{margin:0;min-height:100%;background:#090909;color:#f0d9a7}
     body{font-family:"Noto Naskh Arabic",Vazirmatn,Tahoma,sans-serif}
-    .invitation{min-height:100svh;width:100%;display:flex;align-items:center;justify-content:center;padding:38px 22px;background:#090909;text-align:center}
+    .invitation{min-height:100svh;width:100%;display:flex;align-items:flex-start;justify-content:center;padding:105px 22px 38px;background:#090909;text-align:center}
     .content{width:min(100%,560px);margin:auto}
     .eyebrow{font-size:10px;letter-spacing:3px;color:#b99155;margin-bottom:20px}
     .poem{font-family:Gulzar,"Noto Naskh Arabic",serif;font-size:clamp(23px,6vw,31px);line-height:2.05;color:#ead8b8;margin:0 auto 16px;text-shadow:0 0 18px rgba(201,167,107,.12)}
@@ -99,7 +99,7 @@ PAGE = r"""
     .s13{animation-delay:8.05s}.s14{animation-delay:8.7s}
     @keyframes appear-down{to{opacity:1;transform:translateY(0)}}
     @media(prefers-reduced-motion:reduce){.step{opacity:1;transform:none;animation:none}}
-    @media(max-height:760px){.invitation{align-items:flex-start;padding-top:24px;padding-bottom:24px}.poem{margin-bottom:10px}.rule{margin:12px auto}.closing{margin-top:12px}}
+    @media(max-height:760px){.invitation{align-items:flex-start;padding-top:72px;padding-bottom:24px}.poem{margin-bottom:10px}.rule{margin:12px auto}.closing{margin-top:12px}}
   </style>
 </head>
 <body>
