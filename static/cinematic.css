@@ -417,3 +417,14 @@ a { color: inherit; }
 }
 .floating-copy small { color:#c3b18d !important; margin-top:2px !important; }
 .intro.is-opening .text-only-sequence { opacity:1 !important; }
+
+
+/* Keep the invitation on its opening screen; hide the old website */
+.page, .music-toggle, .petal, .sparkle { display:none !important; }
+.intro, .intro.is-gone, .intro.is-opening {
+  display:flex !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:none !important;
+}
+body { overflow:hidden !important; }
