@@ -72,24 +72,24 @@ PAGE = r"""
   <title>دعوت‌نامه امیر و زهرا</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Gulzar&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     *{box-sizing:border-box}
     html,body{margin:0;min-height:100%;background:#090909;color:#f0d9a7}
-    body{font-family:"Noto Naskh Arabic",Vazirmatn,Tahoma,sans-serif}
+    body{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-weight:500;letter-spacing:0}
     .invitation{min-height:100svh;width:100%;display:flex;align-items:flex-start;justify-content:center;padding:105px 22px 38px;background:#090909;text-align:center}
     .content{width:min(100%,560px);margin:auto}
-    .eyebrow{font-size:10px;letter-spacing:3px;color:#b99155;margin-bottom:20px}
+    .eyebrow{font-family:"Noto Naskh Arabic",serif;font-size:12px;font-weight:600;letter-spacing:1px;color:#c5a36d;margin-bottom:24px}
     .poem{font-family:"Noto Nastaliq Urdu",Gulzar,serif;font-size:clamp(21px,5.6vw,29px);font-weight:400;line-height:3.05;color:#ead8b8;margin:0 auto 22px;text-shadow:0 0 18px rgba(201,167,107,.12)}
     .poem span{display:block}
     .names{font-family:"Noto Nastaliq Urdu",Gulzar,serif;font-size:clamp(48px,12vw,70px);font-weight:400;line-height:2.25;color:#f4dfb6;margin:4px 0;text-shadow:0 0 24px rgba(201,167,107,.2)}
     .names span{font-size:.48em;color:#b99155;padding:0 7px}
-    .wish{font-family:"Noto Naskh Arabic",serif;font-size:17px;line-height:2.15;color:#d9c7a4;margin:8px 0 18px}
+    .wish{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:22px;font-weight:500;line-height:2.05;color:#e3d2b1;margin:8px 0 20px}
     .rule{width:65px;height:1px;background:#80643b;margin:17px auto}
-    .details{font-size:15px;line-height:2;color:#e3d2b1;margin:3px 0}
-    .venue{font-size:17px;color:#f0d9a7;margin:12px 0 5px}
-    .address{font-size:13px;line-height:2.1;color:#bcae91;margin:0 auto;max-width:470px}
-    .map{display:inline-block;margin-top:15px;color:#c9a76b;text-decoration:none;font-size:13px;border-bottom:1px solid #80643b;padding-bottom:4px}
+    .details{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:21px;font-weight:600;line-height:2;color:#ead9b9;margin:5px 0}
+    .venue{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:25px;font-weight:700;color:#f0d9a7;margin:12px 0 5px}
+    .address{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:19px;font-weight:500;line-height:2;color:#cbbd9f;margin:0 auto;max-width:470px}
+    .map{display:inline-block;margin-top:17px;color:#d8b77c;text-decoration:none;font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:19px;font-weight:600;border-bottom:1px solid #80643b;padding-bottom:4px}
     .closing{font-family:"Noto Nastaliq Urdu",Gulzar,serif;font-size:22px;line-height:2.8;color:#e8d4af;margin:20px 0 0}
     .step{opacity:0;transform:translateY(-10px);animation:appear-down 2s cubic-bezier(.22,.61,.36,1) forwards;will-change:opacity,transform}
     .s1{animation-delay:.7s}.s2{animation-delay:3.2s}.s3{animation-delay:5.7s}
