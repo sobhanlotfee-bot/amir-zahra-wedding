@@ -290,3 +290,48 @@ a { color: inherit; }
   .envelope-scene,.wax-seal,.intro::before,.hero::before,.intro-names,.hero-names,.footer strong,
   .open-invitation::after,.gold-button::after,.detail-icon,.venue-icon { animation:none!important; }
 }
+
+
+/* Auto-playing, portrait-first graphic invitation film */
+.film-sequence {
+  position:absolute; inset:0; z-index:8; overflow:hidden; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 48%,rgba(196,151,78,.10),transparent 38%);
+}
+.film-vignette {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse at center,transparent 28%,rgba(0,0,0,.62) 100%);
+}
+.film-scene {
+  position:absolute; z-index:2; left:10%; right:10%; top:17%;
+  display:flex; flex-direction:column; align-items:center; gap:15px;
+  text-align:center; opacity:0; transform:translateY(22px) scale(.97);
+  animation: film-caption 11s ease-in-out infinite;
+}
+.film-scene-one { animation-delay:0s; }
+.film-scene-two { animation-delay:2.7s; }
+.film-scene-three { animation-delay:5.4s; }
+.film-scene-four { animation-delay:8.1s; }
+.film-kicker { color:#c7a46a; font-size:9px; letter-spacing:3.4px; }
+.film-scene strong {
+  color:#f3dfb8; font-family:var(--serif); font-size:clamp(23px,6.4vw,38px);
+  font-weight:400; line-height:1.6; text-shadow:0 0 28px rgba(220,180,105,.28);
+}
+.film-scene-two strong { font-size:clamp(38px,10vw,62px); }
+.film-scene strong em { color:#c7a46a; font-size:.55em; font-style:normal; }
+.film-scene small { color:#c8b99a; font-size:12px; }
+.film-scene i { color:#c7a46a; font-size:18px; font-style:normal; }
+@keyframes film-caption {
+  0%,5% { opacity:0; transform:translateY(22px) scale(.97); filter:blur(5px); }
+  13%,20% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+  26%,100% { opacity:0; transform:translateY(-16px) scale(1.02); filter:blur(4px); }
+}
+.intro.is-opening .film-sequence { animation: film-fade .9s ease forwards; }
+@keyframes film-fade { to { opacity:0; transform:scale(1.04); } }
+@media (max-width:560px) {
+  .film-scene { top:15%; gap:11px; }
+  .film-kicker { font-size:8px; letter-spacing:2.5px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .film-scene { animation:none!important; opacity:1; }
+  .film-scene-two,.film-scene-three,.film-scene-four { display:none; }
+}
