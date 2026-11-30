@@ -805,54 +805,8 @@ PAGE = r"""
         border-radius: 18px;
         overflow: hidden;
         border: 1px solid rgba(184,138,66,.55);
-        min-height: 112px;
-        background: linear-gradient(145deg, #f8edda, #e8d4b5);
-        touch-action: pan-y;
-    }
-
-    .fog-message {
-        min-height: 112px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        text-align: center;
-        padding: 18px;
-        color: var(--wine);
-        line-height: 2.1;
-    }
-
-    .fog-message strong {
-        font-size: 18px;
-    }
-
-    .fog-message span {
-        font-size: 12px;
-        color: var(--muted);
-    }
-
-    #fog-canvas {
-        position: absolute;
-        inset: 0;
-        z-index: 3;
-        width: 100%;
-        height: 100%;
-        display: block;
-        cursor: crosshair;
-        touch-action: pan-y;
-    }
-
-    .fog-instruction {
-        position: absolute;
-        z-index: 4;
-        bottom: 7px;
-        left: 0;
-        right: 0;
-        text-align: center;
-        font-size: 10px;
-        color: rgba(80,20,38,.72);
-        pointer-events: none;
-        text-shadow: 0 1px 3px white;
+        background: linear-gradient(145deg, #fffaf0, #f1e4ce);
+        padding: 10px;
     }
 
     /* =====================================================
@@ -3313,8 +3267,6 @@ PAGE = r"""
                                 <div class="count-unit"><span class="count-number" id="minutes">۰۰</span><span class="count-label">دقیقه</span></div>
                                 <div class="count-unit"><span class="count-number" id="seconds">۰۰</span><span class="count-label">ثانیه</span></div>
                             </div>
-                            <canvas id="fog-canvas"></canvas>
-                            <div class="fog-instruction">با لمس و حرکت انگشت، مهِ زمان را کنار بزن</div>
                         </div>
                         <div class="countdown-bottomline"><span>✧</span> هر ثانیه، یک قدم نزدیک‌تر <span>✧</span></div>
                     </div>
@@ -3573,154 +3525,6 @@ PAGE = r"""
 
     updateCountdown();
     window.setInterval(updateCountdown, 1000);
-
-    /* =====================================================
-       مه تعاملی شمارش معکوس
-       پوشش کاملاً مات؛ پاک شدن فقط زیر انگشت
-    ===================================================== */
-
-    const fogCanvas = document.getElementById("fog-canvas");
-    const fogWrap = document.getElementById("fog-wrap");
-    const fogContext = fogCanvas.getContext("2d", {
-        alpha: true,
-        desynchronized: true
-    });
-
-    let fogWidth = 0;
-    let fogHeight = 0;
-    let isErasingFog = false;
-    let lastFogPoint = null;
-
-    function drawFog() {
-        if (!fogCanvas || !fogContext || !fogWrap) return;
-
-        const rect = fogWrap.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-        fogWidth = rect.width;
-        fogHeight = rect.height;
-
-        fogCanvas.width = Math.max(1, Math.round(fogWidth * dpr));
-        fogCanvas.height = Math.max(1, Math.round(fogHeight * dpr));
-
-        fogCanvas.style.width = fogWidth + "px";
-        fogCanvas.style.height = fogHeight + "px";
-
-        fogContext.setTransform(dpr, 0, 0, dpr, 0, 0);
-        fogContext.globalCompositeOperation = "source-over";
-
-        // مه کاملاً مات است و متن از زیر آن دیده نمی‌شود.
-        fogContext.fillStyle = "#e7d6ba";
-        fogContext.fillRect(0, 0, fogWidth, fogHeight);
-
-        // بافت ظریف روی مه
-        const gradient = fogContext.createLinearGradient(
-            0, 0, fogWidth, fogHeight
-        );
-
-        gradient.addColorStop(0, "rgba(255,250,238,0.22)");
-        gradient.addColorStop(1, "rgba(184,138,66,0.12)");
-
-        fogContext.fillStyle = gradient;
-        fogContext.fillRect(0, 0, fogWidth, fogHeight);
-
-        // لبه ظریف
-        fogContext.strokeStyle = "rgba(184,138,66,0.28)";
-        fogContext.lineWidth = 1;
-        fogContext.strokeRect(0.5, 0.5, fogWidth - 1, fogHeight - 1);
-
-        fogContext.globalCompositeOperation = "destination-out";
-    }
-
-    function eraseFogAt(x, y) {
-        if (!fogContext) return;
-
-        const radius = 22;
-
-        fogContext.save();
-        fogContext.globalCompositeOperation = "destination-out";
-
-        const gradient = fogContext.createRadialGradient(
-            x, y, 2,
-            x, y, radius
-        );
-
-        gradient.addColorStop(0, "rgba(0,0,0,1)");
-        gradient.addColorStop(0.72, "rgba(0,0,0,0.95)");
-        gradient.addColorStop(1, "rgba(0,0,0,0)");
-
-        fogContext.fillStyle = gradient;
-        fogContext.beginPath();
-        fogContext.arc(x, y, radius, 0, Math.PI * 2);
-        fogContext.fill();
-
-        if (lastFogPoint) {
-            fogContext.lineCap = "round";
-            fogContext.lineJoin = "round";
-            fogContext.strokeStyle = "rgba(0,0,0,0.9)";
-            fogContext.lineWidth = radius * 1.2;
-            fogContext.beginPath();
-            fogContext.moveTo(lastFogPoint.x, lastFogPoint.y);
-            fogContext.lineTo(x, y);
-            fogContext.stroke();
-        }
-
-        fogContext.restore();
-        fogContext.globalCompositeOperation = "destination-out";
-
-        lastFogPoint = { x, y };
-    }
-
-    function fogPointerDown(event) {
-        if (event.pointerType === "mouse" && event.button !== 0) return;
-
-        isErasingFog = true;
-        lastFogPoint = null;
-
-        const rect = fogCanvas.getBoundingClientRect();
-        eraseFogAt(
-            event.clientX - rect.left,
-            event.clientY - rect.top
-        );
-
-        if (fogCanvas.setPointerCapture) {
-            try {
-                fogCanvas.setPointerCapture(event.pointerId);
-            } catch (_) {}
-        }
-    }
-
-    function fogPointerMove(event) {
-        if (!isErasingFog) return;
-
-        const rect = fogCanvas.getBoundingClientRect();
-        eraseFogAt(
-            event.clientX - rect.left,
-            event.clientY - rect.top
-        );
-    }
-
-    function fogPointerUp() {
-        isErasingFog = false;
-        lastFogPoint = null;
-    }
-
-    if (fogCanvas && fogContext) {
-        drawFog();
-
-        fogCanvas.addEventListener("pointerdown", fogPointerDown);
-        fogCanvas.addEventListener("pointermove", fogPointerMove);
-        fogCanvas.addEventListener("pointerup", fogPointerUp);
-        fogCanvas.addEventListener("pointercancel", fogPointerUp);
-        fogCanvas.addEventListener("lostpointercapture", fogPointerUp);
-
-        let resizeTimer;
-
-        window.addEventListener("resize", () => {
-            window.clearTimeout(resizeTimer);
-            resizeTimer = window.setTimeout(drawFog, 180);
-        });
-    }
 
     /* =====================================================
        نمایش مرحله‌ای بخش‌ها هنگام اسکرول
