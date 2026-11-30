@@ -81,6 +81,25 @@ PAGE = r"""
 
   <section class="intro" id="intro" aria-label="پاکت دعوت‌نامه">
     <div class="intro-grain"></div>
+    <div class="film-sequence" aria-hidden="true">
+      <div class="film-scene film-scene-one">
+        <span class="film-kicker">A STORY WRITTEN IN THE STARS</span>
+        <strong>بعضی آغازها، برای همیشه‌اند</strong><i>✧</i>
+      </div>
+      <div class="film-scene film-scene-two">
+        <span class="film-kicker">TWO HEARTS · ONE PROMISE</span>
+        <strong>{{ groom }} <em>و</em> {{ bride }}</strong><i>✦</i>
+      </div>
+      <div class="film-scene film-scene-three">
+        <span class="film-kicker">SAVE OUR DATE</span>
+        <strong>{{ wedding_date }}</strong><small>ساعت {{ wedding_time }}</small><i>✧</i>
+      </div>
+      <div class="film-scene film-scene-four">
+        <span class="film-kicker">YOU ARE INVITED</span>
+        <strong>منتظر دیدار شما هستیم</strong><i>❦</i>
+      </div>
+      <div class="film-vignette"></div>
+    </div>
     <div class="intro-copy">
       <span class="overline">A CELEBRATION OF LOVE</span>
       <p>یک دعوت ویژه برای شما</p>
