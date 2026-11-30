@@ -96,4 +96,40 @@
     renderCountdown();
     window.setInterval(renderCountdown, 1000);
   }
+
+  // Soft reveal as each invitation chapter enters the viewport.
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const sections = document.querySelectorAll(".page .section-shell");
+    sections.forEach((section, index) => {
+      section.classList.add("reveal-ready");
+      section.style.transitionDelay = (Math.min(index, 4) * 90) + "ms";
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("reveal-in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  // Delicate golden glimmers drift through the page.
+  if (!reduceMotion) {
+    let sparkleCount = 0;
+    const sparkleTimer = window.setInterval(() => {
+      if (document.visibilityState !== "visible" || sparkleCount >= 42) return;
+      const sparkle = document.createElement("i");
+      sparkle.className = "sparkle";
+      sparkle.style.left = (8 + Math.random() * 84) + "vw";
+      sparkle.style.top = (35 + Math.random() * 58) + "vh";
+      sparkle.style.setProperty("--life", (2.2 + Math.random() * 2.2) + "s");
+      document.body.appendChild(sparkle);
+      sparkleCount++;
+      window.setTimeout(() => { sparkle.remove(); sparkleCount--; }, 4700);
+    }, 850);
+    window.addEventListener("pagehide", () => window.clearInterval(sparkleTimer), { once: true });
+  }
+
 })();
