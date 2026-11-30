@@ -72,29 +72,31 @@ PAGE = r"""
   <title>دعوت‌نامه امیر و زهرا</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Gulzar&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     *{box-sizing:border-box}
     html,body{margin:0;min-height:100%;background:#090909;color:#f0d9a7}
-    body{font-family:Vazirmatn,Tahoma,sans-serif}
+    body{font-family:"Noto Naskh Arabic",Vazirmatn,Tahoma,sans-serif}
     .invitation{min-height:100svh;width:100%;display:flex;align-items:center;justify-content:center;padding:38px 22px;background:#090909;text-align:center}
     .content{width:min(100%,560px);margin:auto}
     .eyebrow{font-size:10px;letter-spacing:3px;color:#b99155;margin-bottom:20px}
-    .poem{font-family:Amiri,serif;font-size:clamp(19px,5vw,25px);line-height:1.9;color:#d9c7a4;margin:0 auto 16px}
+    .poem{font-family:Gulzar,"Noto Naskh Arabic",serif;font-size:clamp(23px,6vw,31px);line-height:2.05;color:#ead8b8;margin:0 auto 16px;text-shadow:0 0 18px rgba(201,167,107,.12)}
     .poem span{display:block}
-    .names{font-family:Amiri,serif;font-size:clamp(42px,11vw,62px);font-weight:400;line-height:1.5;color:#f0d9a7;margin:4px 0}
+    .names{font-family:Gulzar,"Noto Naskh Arabic",serif;font-size:clamp(50px,13vw,74px);font-weight:400;line-height:1.7;color:#f4dfb6;margin:4px 0;text-shadow:0 0 24px rgba(201,167,107,.2)}
     .names span{font-size:.48em;color:#b99155;padding:0 7px}
-    .wish{font-family:Amiri,serif;font-size:20px;line-height:1.9;color:#d9c7a4;margin:8px 0 18px}
+    .wish{font-family:"Noto Naskh Arabic",serif;font-size:17px;line-height:2.15;color:#d9c7a4;margin:8px 0 18px}
     .rule{width:65px;height:1px;background:#80643b;margin:17px auto}
     .details{font-size:15px;line-height:2;color:#e3d2b1;margin:3px 0}
     .venue{font-size:17px;color:#f0d9a7;margin:12px 0 5px}
     .address{font-size:13px;line-height:2.1;color:#bcae91;margin:0 auto;max-width:470px}
     .map{display:inline-block;margin-top:15px;color:#c9a76b;text-decoration:none;font-size:13px;border-bottom:1px solid #80643b;padding-bottom:4px}
-    .closing{font-family:Amiri,serif;font-size:19px;line-height:1.9;color:#d9c7a4;margin:20px 0 0}
+    .closing{font-family:Gulzar,"Noto Naskh Arabic",serif;font-size:23px;line-height:2;color:#e8d4af;margin:20px 0 0}
     .step{opacity:0;transform:translateY(-18px);animation:appear-down .95s cubic-bezier(.2,.7,.25,1) forwards}
-    .s1{animation-delay:.3s}.s2{animation-delay:1.1s}.s3{animation-delay:1.9s}
-    .s4{animation-delay:2.7s}.s5{animation-delay:3.5s}.s6{animation-delay:4.3s}
-    .s7{animation-delay:5.1s}.s8{animation-delay:5.9s}.s9{animation-delay:6.7s}
+    .s1{animation-delay:.25s}.s2{animation-delay:.9s}.s3{animation-delay:1.55s}
+    .s4{animation-delay:2.2s}.s5{animation-delay:2.85s}.s6{animation-delay:3.5s}
+    .s7{animation-delay:4.15s}.s8{animation-delay:4.8s}.s9{animation-delay:5.45s}
+    .s10{animation-delay:6.1s}.s11{animation-delay:6.75s}.s12{animation-delay:7.4s}
+    .s13{animation-delay:8.05s}.s14{animation-delay:8.7s}
     @keyframes appear-down{to{opacity:1;transform:translateY(0)}}
     @media(prefers-reduced-motion:reduce){.step{opacity:1;transform:none;animation:none}}
     @media(max-height:760px){.invitation{align-items:flex-start;padding-top:24px;padding-bottom:24px}.poem{margin-bottom:10px}.rule{margin:12px auto}.closing{margin-top:12px}}
@@ -104,21 +106,21 @@ PAGE = r"""
   <main class="invitation">
     <article class="content">
       <div class="eyebrow step s1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-      <p class="poem step s2">
-        <span>چه خوش‌تر از بهاری که به عشق آراسته باشد</span>
-        <span>دو دل هم‌خانه گردند و جهان دلخواسته باشد</span>
-        <span>امشب آغاز قصه‌ای‌ست از مهر و روشنایی</span>
-        <span>که با دعای خوبان، تا همیشه پابرجا باشد</span>
+      <p class="poem">
+        <span class="step s2">چه خوش‌تر از بهاری که به عشق آراسته باشد</span>
+        <span class="step s3">دو دل هم‌خانه گردند و جهان دلخواسته باشد</span>
+        <span class="step s4">امشب آغاز قصه‌ای‌ست از مهر و روشنایی</span>
+        <span class="step s5">که با دعای خوبان، تا همیشه پابرجا باشد</span>
       </p>
-      <div class="rule step s3"></div>
-      <h1 class="names step s4">{{ groom }} <span>و</span> {{ bride }}</h1>
-      <p class="wish step s5">با شوق و مهر، شما را به جشن پیوند و آغاز زندگی مشترکمان فرامی‌خوانیم؛<br>بودنتان شادی این شب را کامل‌تر می‌کند.</p>
       <div class="rule step s6"></div>
-      <p class="details step s7">{{ wedding_date }} <span> | </span> ساعت {{ wedding_time }}</p>
-      <div class="venue step s8">تالار پذیرایی فریال</div>
-      <p class="address step s8">{{ address }}</p>
-      <a class="map step s9" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
-      <p class="closing step s9">به امید دیدار شما در زیباترین شب زندگی‌مان.</p>
+      <h1 class="names step s7">{{ groom }} <span>و</span> {{ bride }}</h1>
+      <p class="wish step s8">با شوق و مهر، شما را به جشن پیوند و آغاز زندگی مشترکمان فرامی‌خوانیم؛<br>بودنتان شادی این شب را کامل‌تر می‌کند.</p>
+      <div class="rule step s9"></div>
+      <p class="details step s10">{{ wedding_date }} <span> | </span> ساعت {{ wedding_time }}</p>
+      <div class="venue step s11">تالار پذیرایی فریال</div>
+      <p class="address step s12">{{ address }}</p>
+      <a class="map step s13" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
+      <p class="closing step s14">به امید دیدار شما در زیباترین شب زندگی‌مان.</p>
     </article>
   </main>
 </body>
