@@ -132,4 +132,12 @@
     window.addEventListener("pagehide", () => window.clearInterval(sparkleTimer), { once: true });
   }
 
+
+  // Automatically play the invitation like a short graphic film, then reveal the page.
+  if (openButton && !reduceMotion) {
+    window.setTimeout(() => {
+      if (!opened && document.visibilityState === "visible") openButton.click();
+    }, 10500);
+  }
+
 })();
