@@ -83,18 +83,20 @@ PAGE = r"""
     .invitation{display:none;min-height:100svh;width:100%;align-items:flex-start;justify-content:center;padding:105px 22px 38px;background:#090909;text-align:center}
     .invitation.show{display:flex}
     .content{width:min(100%,560px);margin:auto}
-    .eyebrow{font-family:"Noto Naskh Arabic",serif;font-size:12px;font-weight:600;letter-spacing:1px;color:#c5a36d;margin-bottom:24px}
-    .poem{font-family:"Noto Nastaliq Urdu",Gulzar,serif;font-size:clamp(21px,5.6vw,29px);font-weight:400;line-height:3.05;color:#ead8b8;margin:0 auto 22px;text-shadow:0 0 18px rgba(201,167,107,.12)}
+    .eyebrow{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:clamp(19px,4.8vw,23px);font-weight:400;letter-spacing:0;color:#e6c98e;margin:0 0 24px;text-shadow:0 2px 14px rgba(201,167,107,.18)}
+    .poem{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:clamp(24px,6vw,32px);font-weight:400;line-height:2.65;color:#f0dfc0;margin:0 auto 20px;text-shadow:0 2px 18px rgba(201,167,107,.18)}
     .poem span{display:block}
-    .names{font-family:"Noto Nastaliq Urdu",Gulzar,serif;font-size:clamp(48px,12vw,70px);font-weight:400;line-height:2.25;color:#f4dfb6;margin:4px 0;text-shadow:0 0 24px rgba(201,167,107,.2)}
-    .names span{font-size:.48em;color:#b99155;padding:0 7px}
-    .wish{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:22px;font-weight:500;line-height:2.05;color:#e3d2b1;margin:8px 0 20px}
-    .rule{width:65px;height:1px;background:#80643b;margin:17px auto}
-    .details{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:21px;font-weight:600;line-height:2;color:#ead9b9;margin:5px 0}
-    .venue{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:25px;font-weight:700;color:#f0d9a7;margin:12px 0 5px}
-    .address{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:19px;font-weight:500;line-height:2;color:#cbbd9f;margin:0 auto;max-width:470px}
-    .map{display:inline-block;margin-top:17px;color:#d8b77c;text-decoration:none;font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:19px;font-weight:600;border-bottom:1px solid #80643b;padding-bottom:4px}
-    .closing{font-family:"Noto Nastaliq Urdu",Gulzar,serif;font-size:22px;line-height:2.8;color:#e8d4af;margin:20px 0 0}
+    .names{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:clamp(56px,14vw,82px);font-weight:400;line-height:2.05;background:linear-gradient(115deg,#f8e8bd 8%,#c99d50 48%,#fff0c9 88%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 10px;text-shadow:0 8px 22px rgba(201,157,80,.12)}
+    .names span{font-size:.42em;color:#c99d50;-webkit-text-fill-color:#c99d50;padding:0 8px}
+    .wish{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:clamp(23px,5.8vw,27px);font-weight:600;line-height:1.9;color:#f0e2c7;margin:10px 0 18px}
+    .rule{width:88px;height:1px;background:linear-gradient(90deg,transparent,#c99d50,transparent);margin:18px auto}
+    .details{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:clamp(23px,5.7vw,27px);font-weight:700;line-height:1.9;color:#e8c98d;margin:8px 0}
+    .venue{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:27px;font-weight:700;color:#f3dba9;margin:12px 0 5px}
+    .address{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:20px;font-weight:500;line-height:2;color:#d9c9aa;margin:0 auto;max-width:470px}
+    .map{display:inline-block;margin-top:17px;color:#e6c98e;text-decoration:none;font-family:"Markazi Text","Noto Naskh Arabic",serif;font-size:20px;font-weight:700;border-bottom:1px solid #b68b49;padding-bottom:5px}
+    .closing{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:clamp(21px,5.4vw,25px);line-height:2.55;color:#ead7b4;margin:20px 0 0;text-shadow:0 2px 15px rgba(201,167,107,.14)}
+    .content{padding:18px 0 28px}
+    @media(max-width:420px){.invitation{padding-left:18px;padding-right:18px}.names{font-size:clamp(52px,13.5vw,68px)}.poem{font-size:clamp(23px,6vw,27px)}}
     .step{opacity:0;transform:translateY(-10px);animation:appear-down 2s cubic-bezier(.22,.61,.36,1) forwards;will-change:opacity,transform}
     .s1{animation-delay:.7s}.s2{animation-delay:3.2s}.s3{animation-delay:5.7s}
     .s4{animation-delay:8.2s}.s5{animation-delay:10.7s}.s6{animation-delay:13.2s}
