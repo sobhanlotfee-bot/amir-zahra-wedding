@@ -77,11 +77,7 @@ PAGE = r"""
     *{box-sizing:border-box}
     html,body{margin:0;min-height:100%;background:#090909;color:#f0d9a7}
     body{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-weight:500;letter-spacing:0}
-    .intro{position:fixed;inset:0;z-index:10;background:#000;display:flex;align-items:center;justify-content:center;padding:16px}
-    .intro video{display:block;width:100%;height:100%;object-fit:contain}
-    .skip-intro{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #9a7a49;border-radius:30px;background:rgba(0,0,0,.68);color:#f0d9a7;padding:10px 24px;font:600 17px "Markazi Text",serif;cursor:pointer}
-    .invitation{display:none;min-height:100svh;width:100%;align-items:flex-start;justify-content:center;padding:105px 22px 38px;background:#090909;text-align:center}
-    .invitation.show{display:flex}
+    .invitation{display:flex;min-height:100svh;width:100%;align-items:flex-start;justify-content:center;padding:105px 22px 38px;background:#090909;text-align:center}
     .content{width:min(100%,560px);margin:auto}
     .eyebrow{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:clamp(19px,4.8vw,23px);font-weight:400;letter-spacing:0;color:#e6c98e;margin:0 0 24px;text-shadow:0 2px 14px rgba(201,167,107,.18)}
     .poem{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:clamp(24px,6vw,32px);font-weight:400;line-height:2.65;color:#f0dfc0;margin:0 auto 20px;text-shadow:0 2px 18px rgba(201,167,107,.18)}
@@ -109,13 +105,6 @@ PAGE = r"""
   </style>
 </head>
 <body>
-  <section class="intro" id="intro">
-    <video id="introVideo" autoplay muted playsinline controls preload="auto">
-      <source src="/static/intro.mp4" type="video/mp4">
-      مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
-    </video>
-    <button class="skip-intro" id="skipIntro" type="button">ورود به دعوت‌نامه</button>
-  </section>
   <main class="invitation" id="invitation">
     <article class="content">
       <div class="eyebrow step s1">به نامش و در پناهش</div>
@@ -132,34 +121,7 @@ PAGE = r"""
       <a class="map step s8" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
     </article>
   </main>
-  <script>
-    (function () {
-      const intro = document.getElementById("intro");
-      const video = document.getElementById("introVideo");
-      const invitation = document.getElementById("invitation");
-      const skip = document.getElementById("skipIntro");
-      let opened = false;
 
-      function openInvitation() {
-        if (opened) return;
-        opened = true;
-        try { video.pause(); } catch (e) {}
-        intro.remove();
-        invitation.classList.add("show");
-        window.scrollTo(0, 0);
-      }
-
-      video.addEventListener("ended", openInvitation);
-      video.addEventListener("error", openInvitation);
-      skip.addEventListener("click", openInvitation);
-      const playAttempt = video.play();
-      if (playAttempt && typeof playAttempt.catch === "function") {
-        playAttempt.catch(function () {
-          skip.textContent = "برای تماشای فیلم پخش را بزنید؛ یا ورود به دعوت‌نامه";
-        });
-      }
-    })();
-  </script>
 </body>
 </html>
 """
