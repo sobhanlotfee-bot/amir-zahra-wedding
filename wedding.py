@@ -116,22 +116,18 @@ PAGE = r"""
   </section>
   <main class="invitation" id="invitation">
     <article class="content">
-      <div class="eyebrow step s1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="eyebrow step s1">به نامش و در پناهش</div>
       <p class="poem">
-        <span class="step s2">چه خوش‌تر از بهاری که به عشق آراسته باشد</span>
-        <span class="step s3">دو دل هم‌خانه گردند و جهان دلخواسته باشد</span>
-        <span class="step s4">امشب آغاز قصه‌ای‌ست از مهر و روشنایی</span>
-        <span class="step s5">که با دعای خوبان، تا همیشه پابرجا باشد</span>
+        <span class="step s2">خوشا به بخت بلندم که در کنار منی</span>
       </p>
       <div class="rule step s6"></div>
-      <h1 class="names step s7">{{ groom }} <span>و</span> {{ bride }}</h1>
-      <p class="wish step s8">با شوق و مهر، شما را به جشن پیوند و آغاز زندگی مشترکمان فرامی‌خوانیم؛<br>بودنتان شادی این شب را کامل‌تر می‌کند.</p>
+      <h1 class="names step s3">{{ bride }} <span>و</span> {{ groom }}</h1>
+      <p class="wish step s4">میزبان شما هستیم در تالار فریال</p>
       <div class="rule step s9"></div>
-      <p class="details step s10">{{ wedding_date }} <span> | </span> ساعت {{ wedding_time }}</p>
-      <div class="venue step s11">تالار پذیرایی فریال</div>
-      <p class="address step s12">{{ address }}</p>
-      <a class="map step s13" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
-      <p class="closing step s14">به امید دیدار شما در زیباترین شب زندگی‌مان.</p>
+      <p class="details step s5">چهارشنبه ۲ دی ماه</p>
+      <p class="wish step s6">حضور ارزشمند شما مایه ی افتخار و زیبایی این جشن خواهد بود.</p>
+      <p class="closing step s7">چنانچه افتخار میزبانی شما را نداریم ، لطفابه ما اطلاع دهید.</p>
+      <a class="map step s8" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
     </article>
   </main>
   <script>
