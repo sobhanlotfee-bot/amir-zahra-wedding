@@ -102,7 +102,7 @@ PAGE = r"""
     .s10{animation-delay:23.2s}.s11{animation-delay:25.7s}.s12{animation-delay:28.2s}
     .s13{animation-delay:30.7s}.s14{animation-delay:33.2s}
     @keyframes appear-down{to{opacity:1;transform:translateY(0)}}
-    @media(prefers-reduced-motion:reduce){.step{opacity:1;transform:none;animation:none}}
+    @media(prefers-reduced-motion:reduce){.step{opacity:0;transform:translateY(-10px);animation:none}.invitation.is-live .step{opacity:1;transform:none}}
     @media(max-height:760px){.invitation{align-items:flex-start;padding-top:72px;padding-bottom:24px}.poem{margin-bottom:10px}.rule{margin:12px auto}.closing{margin-top:12px}}
   
     /* Editorial cream-paper invitation intro */
