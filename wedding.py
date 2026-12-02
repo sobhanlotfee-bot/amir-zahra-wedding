@@ -94,7 +94,8 @@ PAGE = r"""
     .content{padding:12px 0 22px}
     .invitation{padding-top:62px;padding-bottom:25px}
     @media(max-width:420px){body{background-attachment:scroll}.invitation{padding-left:18px;padding-right:18px}.names{font-size:clamp(40px,10.5vw,52px)}.poem{font-size:clamp(18px,4.8vw,21px)}.wish,.closing{font-size:17px}}
-    .step{opacity:0;transform:translateY(-10px);animation:appear-down 2s cubic-bezier(.22,.61,.36,1) forwards;will-change:opacity,transform}
+    .step{opacity:0;transform:translateY(-10px);animation:appear-down 2s cubic-bezier(.22,.61,.36,1) forwards;animation-play-state:paused;will-change:opacity,transform}
+    .invitation.is-live .step{animation-play-state:running}
     .s1{animation-delay:.7s}.s2{animation-delay:3.2s}.s3{animation-delay:5.7s}
     .s4{animation-delay:8.2s}.s5{animation-delay:10.7s}.s6{animation-delay:13.2s}
     .s7{animation-delay:15.7s}.s8{animation-delay:18.2s}.s9{animation-delay:20.7s}
@@ -194,6 +195,7 @@ PAGE = r"""
         intro.classList.add("is-opening");
         button.disabled = true;
         window.setTimeout(() => {
+          document.getElementById("invitation")?.classList.add("is-live");
           intro.classList.add("is-hidden");
           window.setTimeout(() => intro.remove(), 900);
         }, 1550);
