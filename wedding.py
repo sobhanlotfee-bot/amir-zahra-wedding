@@ -76,8 +76,8 @@ PAGE = r"""
   <style>
     *{box-sizing:border-box}
     html,body{margin:0;min-height:100%;background:#090909;color:#f0d9a7}
-    body{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-weight:500;letter-spacing:0}
-    .invitation{display:flex;min-height:100svh;width:100%;align-items:flex-start;justify-content:center;padding:105px 22px 38px;background:#090909;text-align:center}
+    body{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-weight:500;letter-spacing:0;background-image:linear-gradient(rgba(0,0,0,.43),rgba(0,0,0,.56)),url("/static/background.png");background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+    .invitation{position:relative;z-index:1;display:flex;min-height:100svh;width:100%;align-items:flex-start;justify-content:center;padding:105px 22px 38px;background:transparent;text-align:center}
     .content{width:min(100%,560px);margin:auto}
     .eyebrow{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(16px,4.1vw,19px);font-weight:400;letter-spacing:0;color:#e6c98e;margin:0 0 17px;text-shadow:0 2px 14px rgba(201,167,107,.18)}
     .poem{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(19px,4.8vw,23px);font-weight:400;line-height:2.35;color:#f0dfc0;margin:0 auto 12px;text-shadow:0 2px 18px rgba(201,167,107,.18)}
@@ -93,7 +93,7 @@ PAGE = r"""
     .closing{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(17px,4.2vw,20px);line-height:2.35;color:#ead7b4;margin:13px 0 0;text-shadow:0 2px 15px rgba(201,167,107,.14)}
     .content{padding:12px 0 22px}
     .invitation{padding-top:62px;padding-bottom:25px}
-    @media(max-width:420px){.invitation{padding-left:18px;padding-right:18px}.names{font-size:clamp(40px,10.5vw,52px)}.poem{font-size:clamp(18px,4.8vw,21px)}.wish,.closing{font-size:17px}}
+    @media(max-width:420px){body{background-attachment:scroll}.invitation{padding-left:18px;padding-right:18px}.names{font-size:clamp(40px,10.5vw,52px)}.poem{font-size:clamp(18px,4.8vw,21px)}.wish,.closing{font-size:17px}}
     .step{opacity:0;transform:translateY(-10px);animation:appear-down 2s cubic-bezier(.22,.61,.36,1) forwards;will-change:opacity,transform}
     .s1{animation-delay:.7s}.s2{animation-delay:3.2s}.s3{animation-delay:5.7s}
     .s4{animation-delay:8.2s}.s5{animation-delay:10.7s}.s6{animation-delay:13.2s}
