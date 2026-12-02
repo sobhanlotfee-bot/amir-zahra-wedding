@@ -103,9 +103,62 @@ PAGE = r"""
     @keyframes appear-down{to{opacity:1;transform:translateY(0)}}
     @media(prefers-reduced-motion:reduce){.step{opacity:1;transform:none;animation:none}}
     @media(max-height:760px){.invitation{align-items:flex-start;padding-top:72px;padding-bottom:24px}.poem{margin-bottom:10px}.rule{margin:12px auto}.closing{margin-top:12px}}
+  
+    /* Minimal cream envelope intro */
+    .letter-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;padding:28px 20px;background:radial-gradient(ellipse at 50% 42%,#fffdf8 0%,#f7f3eb 58%,#eee8dc 100%);color:#6e604e;text-align:center;transition:opacity .85s ease,visibility .85s ease}
+    .letter-intro::before{content:"";position:absolute;inset:15px;border:1px solid rgba(177,151,111,.32);pointer-events:none}
+    .letter-intro.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .letter-intro-inner{width:min(100%,440px);display:flex;flex-direction:column;align-items:center;gap:25px;position:relative}
+    .letter-kicker{font-family:"Vazirmatn",sans-serif;font-size:12px;letter-spacing:.3px;color:#9a8668;margin:0}
+    .letter-envelope-scene{position:relative;width:min(82vw,350px);height:min(56vw,220px);min-height:180px;perspective:1000px;filter:drop-shadow(0 18px 22px rgba(90,73,48,.13))}
+    .letter-envelope{position:absolute;inset:0}
+    .letter-envelope-back{position:absolute;inset:0;border:1px solid #d8cbb6;border-radius:5px;background:linear-gradient(145deg,#fffefa,#eee6d8)}
+    .letter-card{position:absolute;z-index:1;left:8%;right:8%;bottom:8px;height:88%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fffdf8;border:1px solid #e1d5c2;color:#8a7556;box-shadow:0 3px 12px rgba(80,60,35,.07);transition:transform 1.15s cubic-bezier(.2,.8,.2,1) .15s}
+    .letter-card small{font-size:12px;color:#9b896d}
+    .letter-card strong{font-family:"Noto Naskh Arabic","Markazi Text",serif;font-size:clamp(29px,8vw,39px);font-weight:500;line-height:1.6;color:#806b4e}
+    .letter-card em{font-size:14px;font-style:normal;color:#a38b67}
+    .letter-envelope-pocket{position:absolute;z-index:3;inset:0;background:linear-gradient(145deg,#f1e8d9,#e6dac7);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border:1px solid #d6c6ad}
+    .letter-envelope-pocket::after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,rgba(255,255,255,.35),transparent 58%)}
+    .letter-envelope-flap{position:absolute;z-index:5;inset:0;background:linear-gradient(160deg,#faf5eb,#e9decd);clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:50% 0;transition:transform .85s cubic-bezier(.25,.7,.2,1);backface-visibility:visible}
+    .letter-seal{position:absolute;z-index:7;left:50%;top:48%;width:48px;height:48px;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #cbb58e;background:#f8f2e7;color:#9a8058;box-shadow:0 2px 8px rgba(75,57,32,.12);font-family:Georgia,serif;font-size:15px;transition:opacity .3s,transform .45s}
+    .letter-seal::before{content:"";position:absolute;inset:4px;border:1px solid rgba(177,151,111,.48);border-radius:50%}
+    .letter-envelope-outline{position:absolute;z-index:6;inset:0;border:1px solid rgba(181,157,120,.55);border-radius:5px;pointer-events:none}
+    .letter-intro.is-opening .letter-envelope-flap{transform:rotateX(180deg);z-index:0}
+    .letter-intro.is-opening .letter-seal{opacity:0;transform:translate(-50%,-50%) scale(1.5)}
+    .letter-intro.is-opening .letter-card{transform:translateY(-76%)}
+    .letter-intro.is-opening .letter-envelope{animation:letter-envelope-fade 1.2s ease 1.05s forwards}
+    .letter-open-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 27px;border:1px solid #c8b28d;border-radius:999px;background:#fffdf8;color:#786344;font-family:"Vazirmatn",sans-serif;font-size:13px;font-weight:500;cursor:pointer;box-shadow:0 5px 16px rgba(94,74,45,.07);transition:background .2s,transform .2s}
+    .letter-open-button:hover{background:#f5eee2;transform:translateY(-2px)}
+    .letter-open-button:focus-visible{outline:2px solid #a58a60;outline-offset:4px}
+    .letter-hint{margin:0;color:#a3947d;font-family:"Vazirmatn",sans-serif;font-size:11px}
+    @keyframes letter-envelope-fade{to{opacity:0;transform:translateY(12px) scale(.96);filter:blur(3px)}}
+    @media(prefers-reduced-motion:reduce){.letter-intro,.letter-card,.letter-envelope-flap,.letter-seal,.letter-open-button{transition:none!important}.letter-intro.is-opening .letter-envelope{animation:none!important}}
+
   </style>
 </head>
 <body>
+
+  <section class="letter-intro" id="letter-intro" aria-label="پاکت دعوت‌نامه">
+    <div class="letter-intro-inner">
+      <p class="letter-kicker">یک دعوت عاشقانه برای شما</p>
+      <div class="letter-envelope-scene" aria-hidden="true">
+        <div class="letter-envelope">
+          <div class="letter-envelope-back"></div>
+          <div class="letter-card">
+            <small>با مهر و عشق</small>
+            <strong>امیر <em>و</em> زهرا</strong>
+            <small>دعوت‌نامه جشن پیوند</small>
+          </div>
+          <div class="letter-envelope-pocket"></div>
+          <div class="letter-envelope-flap"></div>
+          <div class="letter-seal">A&nbsp;Z</div>
+          <div class="letter-envelope-outline"></div>
+        </div>
+      </div>
+      <button class="letter-open-button" id="letter-open-button" type="button">باز کردن نامه <span aria-hidden="true">✉</span></button>
+      <p class="letter-hint">برای دیدن دعوت‌نامه، روی نامه بزنید</p>
+    </div>
+  </section>
   <main class="invitation" id="invitation">
     <article class="content">
       <div class="eyebrow step s1">به نامش و در پناهش</div>
@@ -122,6 +175,26 @@ PAGE = r"""
       <a class="map step s8" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
     </article>
   </main>
+
+
+  <script>
+    (() => {
+      const intro = document.getElementById("letter-intro");
+      const button = document.getElementById("letter-open-button");
+      if (!intro || !button) return;
+      let opened = false;
+      button.addEventListener("click", () => {
+        if (opened) return;
+        opened = true;
+        intro.classList.add("is-opening");
+        button.disabled = true;
+        window.setTimeout(() => {
+          intro.classList.add("is-hidden");
+          window.setTimeout(() => intro.remove(), 900);
+        }, 1550);
+      });
+    })();
+  </script>
 
 </body>
 </html>
