@@ -25,7 +25,7 @@ ADDRESS = "سمنان، میدان معلم، بلوار بسیج، جنب ور�
 MAP_URL = "https://www.google.com/maps/dir/?api=1&destination=35.5868900%2C53.3861140&travelmode=driving&dir_action=navigate"
 COUNTDOWN_DATE = "2026-12-23T19:00:00+03:30"
 PHOTO_NAMES = ["wedding-photo.jpg", "photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg", "photo6.jpg"]
-MUSIC_EXISTS = (STATIC_DIR / "Moein - halgheh tala.mp3").is_file()
+MUSIC_EXISTS = (STATIC_DIR / "Gang.mp3").is_file()
 VIDEO_EXISTS = (STATIC_DIR / "wedding.mp4").is_file()
 
 def existing_static_files(names):
@@ -128,7 +128,7 @@ PAGE = r"""
       </div>
     </div>
   </section>
-  <audio id="wedding-music" src="/static/Moein%20-%20halgheh%20tala.mp3" loop preload="auto"></audio>
+  <audio id="wedding-music" src="/static/Gang.mp3" loop preload="auto"></audio>
   <button id="music-toggle" class="music-toggle" type="button" aria-label="پخش موسیقی">♫ پخش موسیقی</button>
 
   <main class="invitation" id="invitation">
