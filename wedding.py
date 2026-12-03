@@ -25,7 +25,7 @@ ADDRESS = "سمنان، میدان معلم، بلوار بسیج، جنب ور�
 MAP_URL = "https://www.google.com/maps/dir/?api=1&destination=35.5868900%2C53.3861140&travelmode=driving&dir_action=navigate"
 COUNTDOWN_DATE = "2026-12-23T19:00:00+03:30"
 PHOTO_NAMES = ["wedding-photo.jpg", "photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg", "photo6.jpg"]
-MUSIC_EXISTS = (STATIC_DIR / "Gang.mp3").is_file()
+MUSIC_EXISTS = (STATIC_DIR / "music.mp3").is_file()
 VIDEO_EXISTS = (STATIC_DIR / "wedding.mp4").is_file()
 
 def existing_static_files(names):
@@ -77,10 +77,10 @@ PAGE = r"""
     *{box-sizing:border-box}
     html,body{margin:0;min-height:100%;background:#090909;color:#f0d9a7}
     body{font-family:"Markazi Text","Noto Naskh Arabic",serif;font-weight:500;letter-spacing:0;background-image:linear-gradient(rgba(0,0,0,.43),rgba(0,0,0,.56)),url("/static/background.png");background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
-    .invitation{position:relative;z-index:1;display:flex;min-height:100svh;width:100%;align-items:flex-start;justify-content:center;padding:105px 22px 38px;background:transparent;text-align:center}
-    .content{width:min(100%,560px);margin:auto}
+    .invitation{position:relative;z-index:1;display:flex;min-height:100svh;width:100%;align-items:flex-start;justify-content:center;padding:18px 22px 38px;background:transparent;text-align:center}
+    .content{width:min(100%,560px);margin:0 auto}
     .eyebrow{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(16px,4.1vw,19px);font-weight:400;letter-spacing:0;color:#e6c98e;margin:0 0 17px;text-shadow:0 2px 14px rgba(201,167,107,.18)}
-    .poem{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(19px,4.8vw,23px);font-weight:400;line-height:2.35;color:#f0dfc0;margin:0 auto 12px;text-shadow:0 2px 18px rgba(201,167,107,.18)}
+    .poem{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(25px,6vw,31px);font-weight:400;line-height:2.35;color:#f0dfc0;margin:0 auto 12px;text-shadow:0 2px 18px rgba(201,167,107,.18)}
     .poem span{display:block}
     .names{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(43px,10.5vw,61px);font-weight:400;line-height:1.9;background:linear-gradient(115deg,#f8e8bd 8%,#c99d50 48%,#fff0c9 88%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 7px;text-shadow:0 8px 22px rgba(201,157,80,.12)}
     .names span{font-size:.42em;color:#c99d50;-webkit-text-fill-color:#c99d50;padding:0 7px}
@@ -92,8 +92,8 @@ PAGE = r"""
     .map{display:inline-block;margin-top:12px;color:#e6c98e;text-decoration:none;font-family:"Noto Nastaliq Urdu",serif;font-size:17px;font-weight:400;border-bottom:1px solid #b68b49;padding-bottom:4px}
     .closing{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(17px,4.2vw,20px);line-height:2.35;color:#ead7b4;margin:13px 0 0;text-shadow:0 2px 15px rgba(201,167,107,.14)}
     .content{padding:12px 0 22px}
-    .invitation{padding-top:62px;padding-bottom:25px}
-    @media(max-width:420px){body{background-attachment:scroll}.invitation{padding-left:18px;padding-right:18px}.names{font-size:clamp(40px,10.5vw,52px)}.poem{font-size:clamp(18px,4.8vw,21px)}.wish,.closing{font-size:17px}}
+    .invitation{padding-top:18px;padding-bottom:25px}
+    @media(max-width:420px){body{background-attachment:scroll}.invitation{padding-left:18px;padding-right:18px}.names{font-size:clamp(40px,10.5vw,52px)}.poem{font-size:clamp(23px,6vw,27px)}.wish,.closing{font-size:17px}}
     .step{opacity:0;transform:translateY(-10px);animation:appear-down 2s cubic-bezier(.22,.61,.36,1) forwards;animation-play-state:paused;will-change:opacity,transform}
     .invitation.is-live .step{animation-play-state:running}
     .s1{animation-delay:.7s}.s2{animation-delay:3.2s}.s3{animation-delay:5.7s}
@@ -113,7 +113,7 @@ PAGE = r"""
     .music-choice-actions button:focus-visible{outline:2px solid #f0d9a7;outline-offset:3px}
     .music-toggle{position:fixed;left:18px;bottom:18px;z-index:20;padding:9px 15px;border:1px solid rgba(201,157,80,.65);border-radius:999px;background:rgba(9,9,9,.72);color:#e6c98e;font-family:"Vazirmatn",sans-serif;font-size:12px;cursor:pointer;backdrop-filter:blur(8px)}
     .music-toggle:focus-visible{outline:2px solid #e6c98e;outline-offset:3px}
-    @media(max-height:760px){.invitation{align-items:flex-start;padding-top:72px;padding-bottom:24px}.poem{margin-bottom:10px}.rule{margin:12px auto}.closing{margin-top:12px}}
+    @media(max-height:760px){.invitation{align-items:flex-start;padding-top:18px;padding-bottom:24px}.poem{margin-bottom:10px}.rule{margin:12px auto}.closing{margin-top:12px}}
   
 
   </style>
@@ -128,7 +128,7 @@ PAGE = r"""
       </div>
     </div>
   </section>
-  <audio id="wedding-music" src="/static/Gang.mp3" loop preload="auto"></audio>
+  <audio id="wedding-music" src="/static/music.mp3" loop preload="auto"></audio>
   <button id="music-toggle" class="music-toggle" type="button" aria-label="پخش موسیقی">♫ پخش موسیقی</button>
 
   <main class="invitation" id="invitation">
