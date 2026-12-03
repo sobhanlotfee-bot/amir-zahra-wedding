@@ -103,6 +103,13 @@ PAGE = r"""
     .s13{animation-delay:30.7s}.s14{animation-delay:33.2s}
     @keyframes appear-down{to{opacity:1;transform:translateY(0)}}
     @media(prefers-reduced-motion:reduce){.step{opacity:0;transform:translateY(-10px);animation:none}.invitation.is-live .step{opacity:1;transform:none}}
+    .music-choice{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,5,5,.88);backdrop-filter:blur(9px)}
+    .music-choice-card{width:min(100%,430px);padding:34px 24px;border:1px solid rgba(201,157,80,.55);border-radius:18px;background:linear-gradient(145deg,rgba(30,25,17,.98),rgba(10,10,10,.98));box-shadow:0 18px 70px rgba(0,0,0,.5);text-align:center}
+    .music-choice-title{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(20px,5vw,25px);line-height:2;color:#f0d9a7;margin:0 0 24px}
+    .music-choice-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .music-choice-actions button{border:1px solid #c99d50;border-radius:999px;padding:10px 20px;background:rgba(201,157,80,.12);color:#f0d9a7;font-family:"Vazirmatn",sans-serif;font-size:13px;cursor:pointer}
+    .music-choice-actions button:first-child{background:#c99d50;color:#17120a}
+    .music-choice-actions button:focus-visible{outline:2px solid #f0d9a7;outline-offset:3px}
     .music-toggle{position:fixed;left:18px;bottom:18px;z-index:20;padding:9px 15px;border:1px solid rgba(201,157,80,.65);border-radius:999px;background:rgba(9,9,9,.72);color:#e6c98e;font-family:"Vazirmatn",sans-serif;font-size:12px;cursor:pointer;backdrop-filter:blur(8px)}
     .music-toggle:focus-visible{outline:2px solid #e6c98e;outline-offset:3px}
     @media(max-height:760px){.invitation{align-items:flex-start;padding-top:72px;padding-bottom:24px}.poem{margin-bottom:10px}.rule{margin:12px auto}.closing{margin-top:12px}}
@@ -111,10 +118,19 @@ PAGE = r"""
   </style>
 </head>
 <body>
-  <audio id="wedding-music" src="/static/Moein%20-%20halgheh%20tala.mp3" autoplay loop preload="auto"></audio>
+  <section class="music-choice" id="music-choice" role="dialog" aria-modal="true" aria-labelledby="music-choice-title">
+    <div class="music-choice-card">
+      <p class="music-choice-title" id="music-choice-title">مایلید لحظات آغاز این دعوت را با نوای موسیقی همراه کنید؟</p>
+      <div class="music-choice-actions">
+        <button id="music-yes" type="button">بله، با کمال میل</button>
+        <button id="music-no" type="button">خیر، ترجیح می‌دهم بدون موسیقی ادامه دهم</button>
+      </div>
+    </div>
+  </section>
+  <audio id="wedding-music" src="/static/Moein%20-%20halgheh%20tala.mp3" loop preload="auto"></audio>
   <button id="music-toggle" class="music-toggle" type="button" aria-label="پخش موسیقی">♫ پخش موسیقی</button>
 
-  <main class="invitation is-live" id="invitation">
+  <main class="invitation" id="invitation">
     <article class="content">
       <div class="eyebrow step s1">به نامش و در پناهش</div>
       <p class="poem">
@@ -136,14 +152,37 @@ PAGE = r"""
     (() => {
       const audio = document.getElementById("wedding-music");
       const button = document.getElementById("music-toggle");
-      if (!audio || !button) return;
+      const choice = document.getElementById("music-choice");
+      const yes = document.getElementById("music-yes");
+      const no = document.getElementById("music-no");
+      const invitation = document.getElementById("invitation");
+      if (!audio || !button || !choice || !yes || !no || !invitation) return;
 
       const updateButton = (playing) => {
         button.textContent = playing ? "♫ توقف موسیقی" : "♫ پخش موسیقی";
         button.setAttribute("aria-label", playing ? "توقف موسیقی" : "پخش موسیقی");
       };
 
-      audio.play().then(() => updateButton(true)).catch(() => updateButton(false));
+      const enterInvitation = () => {
+        choice.hidden = true;
+        invitation.classList.add("is-live");
+      };
+
+      yes.addEventListener("click", async () => {
+        enterInvitation();
+        try {
+          await audio.play();
+          updateButton(true);
+        } catch (_) {
+          updateButton(false);
+        }
+      });
+
+      no.addEventListener("click", () => {
+        audio.pause();
+        updateButton(false);
+        enterInvitation();
+      });
 
       button.addEventListener("click", async () => {
         if (audio.paused) {
