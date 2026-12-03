@@ -69,6 +69,8 @@ PAGE = r"""
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090909">
   <meta name="description" content="دعوت‌نامه جشن پیوند امیر و زهرا">
+  <link rel="preload" as="image" href="/static/background.png" fetchpriority="high">
+  <link rel="preload" as="audio" href="/static/music.mp3" type="audio/mpeg">
   <title>دعوت‌نامه امیر و زهرا</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,6 +170,8 @@ PAGE = r"""
 
       audio.volume = 1;
       audio.preload = "auto";
+      // Begin buffering the music while the visitor is reading the opening prompt.
+      audio.load();
 
       const updateButton = (playing) => {
         button.textContent = playing ? "♫ توقف موسیقی" : "♫ پخش موسیقی";
