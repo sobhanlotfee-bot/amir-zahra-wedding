@@ -92,7 +92,7 @@ PAGE = r"""
     .map{display:inline-block;margin-top:12px;color:#e6c98e;text-decoration:none;font-family:"Noto Nastaliq Urdu",serif;font-size:17px;font-weight:400;border-bottom:1px solid #b68b49;padding-bottom:4px}
     .closing{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(17px,4.2vw,20px);line-height:2.35;color:#ead7b4;margin:13px 0 0;text-shadow:0 2px 15px rgba(201,167,107,.14)}
     .content{padding:12px 0 22px}
-    .invitation-body{position:relative;top:24px}
+    .invitation-body{position:relative;top:44px}
     .invitation{padding-top:38px;padding-bottom:25px}
     @media(max-width:420px){body{background-attachment:scroll}.invitation{padding-left:18px;padding-right:18px}.names{font-size:clamp(40px,10.5vw,52px)}.poem{font-size:clamp(27px,7vw,33px)}.wish,.closing{font-size:17px}}
     .step{opacity:0;transform:translateY(-10px);animation:appear-down 2s cubic-bezier(.22,.61,.36,1) forwards;animation-play-state:paused;will-change:opacity,transform}
