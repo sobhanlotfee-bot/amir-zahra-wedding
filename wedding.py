@@ -92,6 +92,7 @@ PAGE = r"""
     .map{display:inline-block;margin-top:12px;color:#e6c98e;text-decoration:none;font-family:"Noto Nastaliq Urdu",serif;font-size:17px;font-weight:400;border-bottom:1px solid #b68b49;padding-bottom:4px}
     .closing{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(17px,4.2vw,20px);line-height:2.35;color:#ead7b4;margin:13px 0 0;text-shadow:0 2px 15px rgba(201,167,107,.14)}
     .content{padding:12px 0 22px}
+    .invitation-body{position:relative;top:24px}
     .invitation{padding-top:38px;padding-bottom:25px}
     @media(max-width:420px){body{background-attachment:scroll}.invitation{padding-left:18px;padding-right:18px}.names{font-size:clamp(40px,10.5vw,52px)}.poem{font-size:clamp(27px,7vw,33px)}.wish,.closing{font-size:17px}}
     .step{opacity:0;transform:translateY(-10px);animation:appear-down 2s cubic-bezier(.22,.61,.36,1) forwards;animation-play-state:paused;will-change:opacity,transform}
@@ -137,17 +138,19 @@ PAGE = r"""
   <main class="invitation" id="invitation">
     <article class="content">
       <div class="eyebrow step s1">به نامش و در پناهش</div>
-      <p class="poem">
-        <span class="step s2">خوشا به بخت بلندم که در کنار منی</span>
-      </p>
-      <div class="rule step s6"></div>
-      <h1 class="names step s3">{{ bride }} <span>و</span> {{ groom }}</h1>
-      <p class="wish step s4">میزبان شما هستیم در تالار فریال</p>
-      <div class="rule step s9"></div>
-      <p class="details step s5">چهارشنبه ۲ دی ماه</p>
-      <p class="wish step s6">حضور ارزشمند شما مایه ی افتخار و زیبایی این جشن خواهد بود.</p>
-      <p class="closing step s7">چنانچه افتخار میزبانی شما را نداریم ، لطفابه ما اطلاع دهید.</p>
-      <a class="map step s8" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
+      <div class="invitation-body">
+        <p class="poem">
+          <span class="step s2">خوشا به بخت بلندم که در کنار منی</span>
+        </p>
+        <div class="rule step s6"></div>
+        <h1 class="names step s3">{{ bride }} <span>و</span> {{ groom }}</h1>
+        <p class="wish step s4">میزبان شما هستیم در تالار فریال</p>
+        <div class="rule step s9"></div>
+        <p class="details step s5">چهارشنبه ۲ دی ماه</p>
+        <p class="wish step s6">حضور ارزشمند شما مایه ی افتخار و زیبایی این جشن خواهد بود.</p>
+        <p class="closing step s7">چنانچه افتخار میزبانی شما را نداریم ، لطفابه ما اطلاع دهید.</p>
+        <a class="map step s8" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
+      </div>
     </article>
   </main>
 
