@@ -113,6 +113,8 @@ PAGE = r"""
     .music-choice-actions button:focus-visible{outline:2px solid #f0d9a7;outline-offset:3px}
     .music-toggle{position:fixed;left:18px;bottom:18px;z-index:20;padding:9px 15px;border:1px solid rgba(201,157,80,.65);border-radius:999px;background:rgba(9,9,9,.72);color:#e6c98e;font-family:"Vazirmatn",sans-serif;font-size:12px;cursor:pointer;backdrop-filter:blur(8px)}
     .music-toggle:focus-visible{outline:2px solid #e6c98e;outline-offset:3px}
+    .music-status{position:fixed;left:18px;bottom:62px;z-index:20;max-width:min(340px,calc(100vw - 36px));padding:8px 12px;border:1px solid rgba(201,157,80,.45);border-radius:10px;background:rgba(9,9,9,.88);color:#f0d9a7;font:12px/1.8 "Vazirmatn",sans-serif;text-align:right}
+    .music-status[hidden]{display:none!important}
     @media(max-height:760px){.invitation{align-items:flex-start;padding-top:18px;padding-bottom:24px}.poem{margin-bottom:10px}.rule{margin:12px auto}.closing{margin-top:12px}}
   
 
@@ -130,6 +132,7 @@ PAGE = r"""
   </section>
   <audio id="wedding-music" src="/static/music.mp3" loop preload="auto"></audio>
   <button id="music-toggle" class="music-toggle" type="button" aria-label="پخش موسیقی">♫ پخش موسیقی</button>
+  <div id="music-status" class="music-status" role="status" aria-live="polite" hidden></div>
 
   <main class="invitation" id="invitation">
     <article class="content">
@@ -157,11 +160,20 @@ PAGE = r"""
       const yes = document.getElementById("music-yes");
       const no = document.getElementById("music-no");
       const invitation = document.getElementById("invitation");
-      if (!audio || !button || !choice || !yes || !no || !invitation) return;
+      const status = document.getElementById("music-status");
+      if (!audio || !button || !choice || !yes || !no || !invitation || !status) return;
+
+      audio.volume = 1;
+      audio.preload = "auto";
 
       const updateButton = (playing) => {
         button.textContent = playing ? "♫ توقف موسیقی" : "♫ پخش موسیقی";
         button.setAttribute("aria-label", playing ? "توقف موسیقی" : "پخش موسیقی");
+      };
+
+      const showStatus = (message) => {
+        status.textContent = message;
+        status.hidden = !message;
       };
 
       const enterInvitation = () => {
@@ -169,36 +181,56 @@ PAGE = r"""
         invitation.classList.add("is-live");
       };
 
-      yes.addEventListener("click", async () => {
-        enterInvitation();
+      const startMusic = async () => {
+        showStatus("در حال آماده‌سازی موسیقی…");
         try {
+          if (audio.error) audio.load();
           await audio.play();
           updateButton(true);
-        } catch (_) {
+          showStatus("");
+        } catch (error) {
           updateButton(false);
+          if (error && error.name === "NotAllowedError") {
+            showStatus("مرورگر اجازه پخش نداد؛ یک‌بار دیگر دکمه «پخش موسیقی» را لمس کنید.");
+          } else if (error && error.name === "NotSupportedError") {
+            showStatus("فرمت فایل موسیقی در این مرورگر پشتیبانی نمی‌شود.");
+          } else {
+            showStatus("پخش موسیقی انجام نشد؛ اتصال اینترنت را بررسی و دوباره تلاش کنید.");
+          }
         }
+      };
+
+      yes.addEventListener("click", () => {
+        enterInvitation();
+        startMusic();
       });
 
       no.addEventListener("click", () => {
         audio.pause();
         updateButton(false);
+        showStatus("");
         enterInvitation();
       });
 
-      button.addEventListener("click", async () => {
+      button.addEventListener("click", () => {
         if (audio.paused) {
-          try {
-            await audio.play();
-            updateButton(true);
-          } catch (_) {
-            updateButton(false);
-          }
+          startMusic();
         } else {
           audio.pause();
           updateButton(false);
+          showStatus("موسیقی متوقف شد.");
         }
       });
 
+      audio.addEventListener("playing", () => {
+        updateButton(true);
+        showStatus("");
+      });
+      audio.addEventListener("pause", () => updateButton(false));
+      audio.addEventListener("error", () => {
+        updateButton(false);
+        showStatus("بارگذاری فایل موسیقی ناموفق بود. لطفاً صفحه را تازه‌سازی کنید.");
+      });
       audio.addEventListener("ended", () => updateButton(false));
     })();
   </script>
