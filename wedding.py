@@ -103,6 +103,7 @@ PAGE = r"""
     .s13{animation-delay:30.7s}.s14{animation-delay:33.2s}
     @keyframes appear-down{to{opacity:1;transform:translateY(0)}}
     @media(prefers-reduced-motion:reduce){.step{opacity:0;transform:translateY(-10px);animation:none}.invitation.is-live .step{opacity:1;transform:none}}
+    .music-choice[hidden]{display:none!important}
     .music-choice{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,5,5,.88);backdrop-filter:blur(9px)}
     .music-choice-card{width:min(100%,430px);padding:34px 24px;border:1px solid rgba(201,157,80,.55);border-radius:18px;background:linear-gradient(145deg,rgba(30,25,17,.98),rgba(10,10,10,.98));box-shadow:0 18px 70px rgba(0,0,0,.5);text-align:center}
     .music-choice-title{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(20px,5vw,25px);line-height:2;color:#f0d9a7;margin:0 0 24px}
