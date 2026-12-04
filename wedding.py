@@ -22,7 +22,7 @@ BRIDE = "زهرا"
 WEDDING_DATE = "چهارشنبه ۲ دی ۱۴۰۵"
 WEDDING_TIME = "۱۹:۰۰ تا ۲۲:۰۰"
 ADDRESS = "سمنان، میدان معلم، بلوار بسیج، جنب ورزشگاه الغدیر، تالار پذیرایی فریال"
-MAP_URL = "https://nshn.ir/?destination=35.5868900%2C53.3861140&vehicle=d"
+MAP_URL = "https://www.google.com/maps/dir/?api=1&destination=35.5868900%2C53.3861140&travelmode=driving&dir_action=navigate"
 COUNTDOWN_DATE = "2026-12-23T19:00:00+03:30"
 PHOTO_NAMES = ["wedding-photo.jpg", "photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg", "photo6.jpg"]
 MUSIC_EXISTS = (STATIC_DIR / "music.mp3").is_file()
