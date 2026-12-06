@@ -150,9 +150,9 @@ PAGE = r"""
         <div class="rule step s9"></div>
         <p class="details step s5">چهارشنبه ۲ دی ماه</p>
         <p class="details step s6">ساعت {{ wedding_time }}</p>
-        <p class="wish step s6">حضور ارزشمند شما مایه ی افتخار و زیبایی این جشن خواهد بود.</p>
-        <p class="closing step s7">چنانچه افتخار میزبانی شما را نداریم ، لطفابه ما اطلاع دهید.</p>
-        <a class="map step s8" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
+        <p class="wish step s7">حضور ارزشمند شما مایه ی افتخار و زیبایی این جشن خواهد بود.</p>
+        <p class="closing step s8">چنانچه افتخار میزبانی شما را نداریم ، لطفابه ما اطلاع دهید.</p>
+        <a class="map step s9" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
       </div>
     </article>
   </main>
@@ -189,28 +189,36 @@ PAGE = r"""
         invitation.classList.add("is-live");
       };
 
-      const startMusic = async () => {
+      const startMusic = () => {
         showStatus("در حال آماده‌سازی موسیقی…");
+        // Call play() immediately inside the user's click handler to preserve mobile browser user activation.
+        let playRequest;
         try {
-          if (audio.error) audio.load();
-          await audio.play();
+          playRequest = audio.play();
+        } catch (error) {
+          handlePlayError(error);
+          return;
+        }
+        Promise.resolve(playRequest).then(() => {
           updateButton(true);
           showStatus("");
-        } catch (error) {
-          updateButton(false);
-          if (error && error.name === "NotAllowedError") {
-            showStatus("مرورگر اجازه پخش نداد؛ یک‌بار دیگر دکمه «پخش موسیقی» را لمس کنید.");
-          } else if (error && error.name === "NotSupportedError") {
-            showStatus("فرمت فایل موسیقی در این مرورگر پشتیبانی نمی‌شود.");
-          } else {
-            showStatus("پخش موسیقی انجام نشد؛ اتصال اینترنت را بررسی و دوباره تلاش کنید.");
-          }
+        }).catch(handlePlayError);
+      };
+
+      const handlePlayError = (error) => {
+        updateButton(false);
+        if (error && error.name === "NotAllowedError") {
+          showStatus("مرورگر اجازه پخش نداد؛ یک‌بار دیگر دکمه «پخش موسیقی» را لمس کنید.");
+        } else if (error && error.name === "NotSupportedError") {
+          showStatus("فرمت فایل موسیقی در این مرورگر پشتیبانی نمی‌شود.");
+        } else {
+          showStatus("پخش موسیقی انجام نشد؛ اتصال اینترنت را بررسی و دوباره تلاش کنید.");
         }
       };
 
       yes.addEventListener("click", () => {
-        enterInvitation();
         startMusic();
+        enterInvitation();
       });
 
       no.addEventListener("click", () => {
