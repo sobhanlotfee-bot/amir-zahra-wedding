@@ -149,6 +149,7 @@ PAGE = r"""
         <p class="wish step s4">میزبان شما هستیم در تالار فریال</p>
         <div class="rule step s9"></div>
         <p class="details step s5">چهارشنبه ۲ دی ماه</p>
+        <p class="details step s6">ساعت {{ wedding_time }}</p>
         <p class="wish step s6">حضور ارزشمند شما مایه ی افتخار و زیبایی این جشن خواهد بود.</p>
         <p class="closing step s7">چنانچه افتخار میزبانی شما را نداریم ، لطفابه ما اطلاع دهید.</p>
         <a class="map step s8" href="{{ map_url }}" target="_blank" rel="noopener noreferrer">مشاهده مسیر تالار</a>
