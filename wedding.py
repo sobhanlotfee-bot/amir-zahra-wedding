@@ -11,6 +11,13 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 app = Flask(__name__)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+
+@app.after_request
+def cache_background_image(response):
+    if request.path == "/static/background.png" and response.status_code == 200:
+        response.cache_control.public = True
+        response.cache_control.max_age = 86400
+    return response
 app.secret_key = os.environ.get("SECRET_KEY", "replace-this-secret-key")
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
