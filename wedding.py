@@ -128,9 +128,17 @@ PAGE = r"""
     @media(max-height:760px){.invitation{align-items:flex-start;padding-top:38px;padding-bottom:24px}.poem{margin-bottom:10px}.rule{margin:12px auto}.closing{margin-top:12px}}
   
 
+    html:not(.assets-ready) body>*:not(#asset-loader){visibility:hidden}
+    #asset-loader{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#090909;color:#e6c98e;font-family:"Noto Nastaliq Urdu",serif;text-align:center;transition:opacity .45s ease,visibility .45s ease}
+    #asset-loader .loader-inner{padding:24px}
+    #asset-loader .loader-mark{width:34px;height:34px;margin:0 auto 18px;border:2px solid rgba(201,157,80,.25);border-top-color:#c99d50;border-radius:50%;animation:loader-spin .8s linear infinite}
+    #asset-loader p{font-size:19px;margin:0}
+    html.assets-ready #asset-loader{opacity:0;visibility:hidden;pointer-events:none}
+    @keyframes loader-spin{to{transform:rotate(360deg)}}
   </style>
 </head>
 <body>
+  <div id="asset-loader" role="status" aria-live="polite"><div class="loader-inner"><div class="loader-mark"></div><p>در حال آماده‌سازی دعوت‌نامه…</p></div></div>
   <section class="music-choice" id="music-choice" role="dialog" aria-modal="true" aria-labelledby="music-choice-title">
     <div class="music-choice-card">
       <p class="music-choice-title" id="music-choice-title">مایلید لحظات آغاز این دعوت را با نوای موسیقی همراه کنید؟</p>
@@ -165,6 +173,36 @@ PAGE = r"""
   </main>
 
 
+  <script>
+    (() => {
+      const finish = () => document.documentElement.classList.add("assets-ready");
+      const timeout = new Promise(resolve => setTimeout(resolve, 4500));
+      const background = new Promise(resolve => {
+        const image = new Image();
+        image.onload = () => {
+          if (image.decode) image.decode().catch(() => {}).then(resolve);
+          else resolve();
+        };
+        image.onerror = resolve;
+        image.src = "/static/background.png";
+        if (image.complete) resolve();
+      });
+      const fonts = document.fonts && document.fonts.ready
+        ? Promise.race([document.fonts.ready, timeout])
+        : Promise.resolve();
+      const audioReady = new Promise(resolve => {
+        const audio = document.getElementById("wedding-music");
+        if (!audio) return resolve();
+        if (audio.readyState >= 3 || audio.error) return resolve();
+        audio.addEventListener("canplay", resolve, {once:true});
+        audio.addEventListener("error", resolve, {once:true});
+      });
+      Promise.race([
+        Promise.all([background, fonts, Promise.race([audioReady, timeout])]),
+        timeout
+      ]).then(finish);
+    })();
+  </script>
   <script>
     (() => {
       const audio = document.getElementById("wedding-music");
