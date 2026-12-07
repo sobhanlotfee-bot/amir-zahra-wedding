@@ -20,7 +20,7 @@ logging.basicConfig(level=logging.INFO)
 GROOM = "امیر"
 BRIDE = "زهرا"
 WEDDING_DATE = "چهارشنبه ۲ دی ۱۴۰۵"
-WEDDING_TIME = "۱۹:۰۰ تا ۲۲:۰۰"
+WEDDING_TIME = "۱۹:۰۰ الی ۲۲:۰۰"
 ADDRESS = "سمنان، میدان معلم، بلوار بسیج، جنب ورزشگاه الغدیر، تالار پذیرایی فریال"
 MAP_URL = "https://www.google.com/maps/dir/?api=1&destination=35.5868900%2C53.3861140&travelmode=driving&dir_action=navigate"
 COUNTDOWN_DATE = "2026-12-23T19:00:00+03:30"
